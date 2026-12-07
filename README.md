@@ -39,7 +39,9 @@ Apna template banana: `studio/docs/TEMPLATES.md`.
 
 ## Thumbnail
 Viral DNA license wali library mein aata hai: `library/THUMBNAIL-DNA.md`, `TITLE-DNA.md`, `VIRAL-KEYWORDS.md`, `top_viral.csv`.
-6 thumbnail styles (`--style bodycam|arrow|mugshot|split|label|circle`), har thumbnail par starred slang line.
+**30 thumbnail templates** (poster: `studio/templates/THUMB-TEMPLATES.jpg`), har thumbnail par starred slang line (1000+ line bank, `studio/tools/slang.py`).
+Text size + jagah competitors ke 151 viral thumbnails se naapi hui (medium, banday ke bagal mein). Har run par text + template + kaun dikhe random —
+1000 students ek hi case banayen to bhi thumbnails alag.
 
 ## Qaide
 - Asli awaaz kabhi mute nahi. Music nahi.

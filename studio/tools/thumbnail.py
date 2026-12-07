@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--at', action='append', default=[], help='src:second')
 ap.add_argument('--text', help='thumbnail text = HAMESHA starred slang (transcript ki gaali, ya case ke hisaab se) — normal text nahi')
-ap.add_argument('--style', choices=['yellow', 'white', 'whiteyellow', 'lime', 'orange', 'oneword', 'stack', 'side', 'bottom', 'arrow', 'circle', 'inset', 'rec', 'zoom', 'action', 'emoji', 'plain'], default=None,
+ap.add_argument('--style', choices=['yellow', 'white', 'whiteyellow', 'lime', 'orange', 'oneword', 'stack', 'side', 'bottom', 'arrow', 'circle', 'inset', 'rec', 'zoom', 'action', 'emoji', 'plain', 'bubble', 'label', 'duo', 'cyan', 'vignette', 'arrowcircle', 'underline', 'marker', 'night', 'objcircle', 'question', 'kicker', 'mugshot'], default=None,
                help='thumbnail look — library/THUMBNAIL-DNA.md dekho')
 ap.add_argument('--who', choices=['both', 'suspect', 'object', 'cop'], help='thumbnail mein kaun (na do to random, competitors ke hisaab se)')
 a = ap.parse_args()
@@ -130,6 +130,20 @@ STYLES = {   # 16 thumbnail templates (owner 2026-12-07): asli lamha + starred s
     'zoom': f"- Tighter crop: the suspect's face and reaction big (about half the image), the officer's shoulder / hand in the foreground. TEXT white + yellow, {POS}; {BIG}.",
     'action': f'- The biggest action moment (hands on the suspect, door opened, window smashed, cuffs). TEXT yellow, {POS}; {BIG}.',
     'emoji': f'- TEXT yellow with black outline, {POS}, plus ONE big shocked emoji (😳 or 🤯) next to the suspect. {BIG}.',
+    # ---- +13 (owner 2026-12-08: "8-15 aur design") ----
+    'bubble': f'- TEXT inside ONE white comic speech bubble (black letters, thin black border) coming from the speaking person\'s mouth, {BIG}. No other text.',
+    'label': f'- TEXT: one short LABEL word in big white caps (KAREN / SOVEREIGN / DRUNK / ARRESTED style, pick what fits the case) and the slang line smaller in yellow under it, black outline, {POS}; {BIG}.',
+    'duo': f'- TEXT: TWO short quotes: the slang line in yellow beside the suspect, and a short reply in white beside the officer (e.g. "STEP OUT."), both black outline, each next to its speaker; {BIG}.',
+    'cyan': f'- TEXT: bold LIGHT-BLUE / CYAN letters with thick black outline, 1-2 lines, {POS}; {BIG}.',
+    'vignette': f'- Darken the edges (soft dark vignette) so the suspect\'s face is the bright centre of attention. TEXT white + yellow with black outline, {POS}; {BIG}.',
+    'arrowcircle': f'- ONE red hand-drawn circle around the suspect\'s face AND one short red arrow pointing to it from the text. TEXT white with black outline, {POS}; {BIG}.',
+    'underline': f'- TEXT: white bold with black outline, the censored swear word in YELLOW with one red hand-drawn underline stroke under it, {POS}; {BIG}.',
+    'marker': f'- TEXT: hand-written WHITE marker / brush style letters (like written with a thick marker), slight tilt, black shadow, {POS}; {BIG}.',
+    'night': f'- Moody night look: darker grade, red and blue police lights glowing on the people (only if lights fit the scene; otherwise just a darker evening grade). TEXT white with black outline, {POS}; {BIG}.',
+    'objcircle': f'- ONE red hand-drawn circle around the key OBJECT in the frame (papers, plate, phone, licence, bag). TEXT yellow with black outline, {POS}; {BIG}.',
+    'question': f'- TEXT: the slang line, with ONE big yellow question mark "?" (about 25% of image height) next to the suspect. Text white + black outline, {POS}; {BIG}.',
+    'kicker': f'- TEXT: a small white kicker line on top ("BODYCAM" or "HE REALLY SAID:") and under it the slang line bigger in yellow, black outline, {POS}; {BIG}.',
+    'mugshot': f'- ONE small square inset (white border, slight shadow) in a corner with a sharp close-up of the suspect\'s face like a mugshot. TEXT yellow with black outline, {POS}; {BIG}.',
 }
 if not a.style:      # template bhi random — pichli dafa wala nahi
     a.style = R.choice([k for k in STYLES if k not in U[-4:]] or list(STYLES))

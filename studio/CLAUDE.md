@@ -109,14 +109,15 @@ Bodycam thumbnails = **asli lamha**, laal lafz / laal frame NAHI:
 - **Kaun dikhe — har dafa alag** (`--who`, na do to random; competitors ke 178 viral thumbnails ka hisaab): cop + banda 33% · sirf banda 30% ·
   sirf cheez / scene (fake plate, gun, toota sheesha, papers) 22% · sirf cop 16%. `frames_sheet.jpg` se usi hisaab ka frame chuno.
 - **Variation (HARD):** 1000 student ek hi case banayen to bhi text + template alag. `--text` / `--style` na do to `thumbnail.py` khud random
-  chunta hai: text = transcript ki asli gaali ya **slang bank (1000+ lines, `studio/tools/slang.py`)**, template = 17 mein se (pichle 4 chhod kar), jagah bhi random (competitors wali 5 jagahon mein se).
+  chunta hai: text = transcript ki asli gaali ya **slang bank (1000+ lines, `studio/tools/slang.py`)**, template = 30 mein se (pichle 4 chhod kar), jagah bhi random (competitors wali 5 jagahon mein se).
 - Natural look, bodycam fisheye / asli AXON stamp theek. **Koi collage, podcast chehre, bade banners, laal lafz, colour borders, glow nahi.**
 - **HAR thumbnail par starred slang (HARD — owner).** Normal text kabhi nahi. Transcript ki asli gaali pehle (`slang_lines.txt`, jaise
   "FOR NO F*CKING REASON!"); na ho to case ke hisaab se 2-6 lafz ("WHAT THE H*LL?", "GET THE F*CK OUT"). Quotes mein.
 - **Text size + jagah = competitors jaisi (HARD, 151 viral thumbnails ka naap):** sab se badi line ~12-15% oonchai (MEDIUM, banner nahi),
   banday ke **bagal ki khaali jagah** mein (right / top-right / left-center / top-left, kinaron se thoda hat kar). Chehre par kabhi nahi. Apni marzi ka size nahi.
-- **17 templates** (`--style`, poster: `studio/templates/THUMB-TEMPLATES.jpg`): **yellow** · white · plain (sentence case, safed) · whiteyellow · lime ·
-  orange · oneword · stack · side · bottom · arrow · circle · inset · rec · zoom · action · emoji. **Har video par alag template** — ek par atko mat.
+- **30 templates** (`--style`, poster: `studio/templates/THUMB-TEMPLATES.jpg`): yellow · white · plain · whiteyellow · lime · orange · cyan ·
+  oneword · stack · side · bottom · kicker · label · duo · bubble · underline · marker · question · arrow · circle · arrowcircle · objcircle ·
+  inset · mugshot · rec · zoom · vignette · night · action · emoji. **Har video par alag template** — ek par atko mat.
 - Frame mein chehra **saaf + sharp** ho (dhundla chehra = ChatGPT andaza lagata hai, aurat ko mard bana deta hai). Chehre / jins / umar bilkul frame jaise — badla to dobara. Plate number blur check karo.
 ```bash
 python3 studio/tools/thumbnail.py <project> --at bodycam:85 --style yellow --text '"FOR NO F*CKING REASON!"'
