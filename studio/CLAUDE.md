@@ -16,12 +16,12 @@ python3 tools/license.py activate BC-XXXX-XXXX-XXXX
 **Student jis zabaan mein baat kare usi mein** (English → English, Roman Urdu → Roman Urdu, Urdu → Urdu) chhota sa tour do:
 | Kahan | Kya hai | Faida |
 |---|---|---|
-| `library/videos.csv` | original footage (police / sheriff / state patrol / DA / court channels) — sub-niche, views, minutes (har Monday nayi) | case dhoondne ki zaroorat nahi |
-| `library/top_viral.csv` | competitors ki sab se viral videos + outlier score (har sub-niche) | kaun si video kyun viral gayi |
+| `library/videos.csv` | 12,600+ original footage videos (police / sheriff / state patrol / DA / court channels) — sub-niche, views, minutes (har Monday nayi) | case dhoondne ki zaroorat nahi |
+| `library/top_viral.csv` | 178 sab se viral competitor videos + outlier score (har sub-niche) | kaun si video kyun viral gayi |
 | `library/VIRAL-KEYWORDS.md` | kaunse lafz title mein hon to video average se upar jati hai (killer, mom, cop, Karen, teen…) | viral topic chuno |
 | `library/TITLE-DNA.md` | har sub-niche ke winning title formulas | titles unhi ke style mein |
 | `library/THUMBNAIL-DNA.md` | viral thumbnails ka nichod + starred slang list | thumbnail unhi ke style mein |
-| `library/competitors.csv` · `sources.csv` | competitors (sub-niche, level L1-L5) · verified source channels | kaun kya bana raha hai |
+| `library/competitors.csv` · `sources.csv` | 1,180 competitors (sub-niche, level L1-L5) · 600+ source channels (watermark check) | kaun kya bana raha hai |
 | `library/TEMPLATE-BREAKDOWN.md` | competitors ke editing levels L1-L5 | editing ideas |
 | `studio/templates/ALL-TEMPLATES.jpg` | 12 editing looks (B01-B12) | apna look chuno |
 | `studio/projects/<naam>/out/` | FINAL.mp4 + thumb/ + metadata.md | tayyar video |
