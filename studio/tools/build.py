@@ -479,6 +479,8 @@ if __name__ == '__main__':
     # ---- piece list: hook -> map -> title/intro -> [section card -> (chapter / case cards) + source pieces] per part
     plan = []
     hk = E.get('hook') or {}
+    if 'highlights' in FE and not a.no_hook and not a.preview and (E.get('highlights') or E.get('cold_open')):
+        plan.append(('highlights', (), None))    # shuru ke 10-15 s: sab se zabardast lamhe, tez cuts + bade lafz (dipro.py)
     CO = [c for c in (E.get('cold_open') or []) if c.get('e', 0) > c.get('s', 0)] if 'coldopen' in FE else []
     if CO and not a.no_hook:                       # Dr Insanity: 4-8 sab se zabardast lines -> channel naam sting
         for c in CO:
@@ -572,6 +574,16 @@ if __name__ == '__main__':
             vk = h(open(vof, 'rb').read()) if vof else ''
             out = os.path.join(parts, f'{i:04d}_scene_{h(tkey, S, vk)}.mp4')
             jobs.append((out, lambda S=S, vof=vof, out=out: scene_job(S, vof, out)))
+        elif kind == 'highlights':
+            out = os.path.join(parts, f'{i:04d}_hl_{h(tkey, E.get("highlights"), E.get("cold_open"), E.get("captions"))}.mp4')
+            def job(out=out):
+                raw = out + '.raw.mp4'
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dipro.py'), a.project,
+                                    '--highlights', '--out', raw, '--size', f'{W}x{H}'], capture_output=True, text=True)
+                if r.returncode != 0 or not os.path.exists(raw):
+                    raise RuntimeError(f'highlights (dipro.py) fail:\n{(r.stdout + r.stderr)[-700:]}')
+                enc(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-vf', f'fps={FPS},format=yuv420p', *h264_args(), *AUD, out], out); os.remove(raw)
+            jobs.append((out, job))
         elif kind == 'case':
             k, at, title, lines = args
             out = os.path.join(parts, f'{i:04d}_case_{h(tkey, k, at, title, lines)}.mp4')

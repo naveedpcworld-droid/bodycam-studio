@@ -23,7 +23,8 @@ python3 tools/license.py activate BC-XXXX-XXXX-XXXX
 | `library/THUMBNAIL-DNA.md` | viral thumbnails ka nichod (asli lamha + starred slang) | thumbnail unhi ke style mein |
 | `library/competitors.csv` · `sources.csv` | 1,180 competitors (sub-niche, level L1-L5) · 600+ source channels (watermark check) | kaun kya bana raha hai |
 | `library/TEMPLATE-BREAKDOWN.md` | competitors ke editing levels L1-L5 | editing ideas |
-| `studio/templates/ALL-TEMPLATES.jpg` | 17 editing looks (B01-B12 + Dr Insanity DI01-DI05) | apna look chuno |
+| `studio/templates/ALL-TEMPLATES.jpg` | 17 editing looks (B01-B12 + Dr Insanity DI01-DI05) + **DI PRO** (sab se upar, section 7) | apna look chuno |
+| `studio/templates/CAPTION-STYLES.jpg` | 10 caption styles (DI PRO + highlights) | captions apni marzi ke |
 | `studio/projects/<naam>/out/` | FINAL.mp4 + thumb/ + metadata.md | tayyar video |
 Phir poochho: "pehli video banayein? link hai ya main viral case dhoondun?" — aur `top_viral.csv` / `VIRAL-KEYWORDS.md` se 5 case ideas do.
 Library ki files kabhi kisi ko share / upload / GitHub par mat daalo (license band ho jata hai).
@@ -32,7 +33,7 @@ Library ki files kabhi kisi ko share / upload / GitHub par mat daalo (license ba
 `python3 tools/find_case.py subs` → 12 sub-niches (har ek ka level, length, default template, kitni sources library mein):
 | sub | kya | length | template |
 |---|---|---|---|
-| murder | 911 → bodycam → interrogation → court, poori kahani | 25-60 min | B04 case doc · DI01-DI05 (gather.py GATE pass ho to) |
+| murder | 911 → bodycam → interrogation → court, poori kahani | 25-60 min | B04 case doc · DI01-DI05 · **DI PRO** (gather.py GATE pass ho to) |
 | interrogation | bodycam + interview room | 20-50 | B05 |
 | court | sentencing / verdict reactions (+ bodycam) | 15-40 | B11 |
 | dui | DUI / traffic stops, field sobriety | 12-30 | B03 |
@@ -173,6 +174,47 @@ interrogation · interview · court · sentencing · briefing · broll). broll /
 python3 studio/tools/build.py <project> --template DI01 --preview 90
 python3 studio/tools/build.py <project> --template DI01
 ```
+
+## 7. DI PRO — sab se upar ka level (Remotion) ⭐ owner ki pasand
+DI01-DI05 (ffmpeg) se ek qadam upar: **commentary (narration) + 3D jhuka hua satellite jo ghoomta hai + asli 911 ka waveform map
+ke andar (dispatcher cyan / caller safed) + kinetic lafz + freeze frame par laal circle + evidence table (polaroids + phone par footage)
++ laal time-jump + akhbar par sazaa ka stamp**, aur shuru mein **10-15 s highlights** (tez cuts, white flash, bade lafz, keyword laal).
+Pehli dafa Node.js chahiye (`CHECK-MY-PC.py` batata hai) — npm packages `dipro.py` khud install karta hai.
+Sirf poore case par jo **gather.py GATE PASS** kare (section 6 Step 1-3 pehle). Facts / headline / tareekh sirf scraped.
+```bash
+python3 studio/tools/dipro.py <project> --draft          # edit.json se "story" ka draft
+python3 studio/tools/dipro.py <project> --still 30       # frame check
+python3 studio/tools/dipro.py <project> --preview 60     # pehle 60s
+python3 studio/tools/dipro.py <project>                  # -> out/DIPRO.mp4
+```
+**`story` (edit.json) = video ki tarteeb, beat ba beat.** Draft ke baad `transcript.txt` parh kar Claude khud likhe:
+| type | fields | kya hai |
+|---|---|---|
+| `highlight` | `src, s, e, text, hot:[..]` | 3-5 lamhe, har ek 2-4 s, kul 10-15 s. text = asli bola gaya jumla CAPS; `hot` = laal lafz |
+| `sting` | `text` (default CHANNEL_NAME) | channel naam glitch |
+| `aerial` | `lat/lon` ya `place`, `zoom` (14 shehar / 17 jagah), `time`, `label`, `vo`, `bolo:{title, lines}`, `card:{src, frame, title, sub}` | 3D satellite + type hota label |
+| `call` | `src` (911 source), `s, e`, `lat/lon`, `zoom: 17`, `title`, `caller`, `dispatcher: [[s,e]]` (source seconds; na do to auto) | asli 911 map par + waveform |
+| `footage` | `src, s, e`, `name` (optional naam tag), `tag` | asli footage + word captions |
+| `freeze` | `src, frame, x, y, r, label, vo` | B&W freeze + laal circle ("THE SUSPECT") — x/y pehle `--still` / `build.py --still` se dekho |
+| `evidence` | `photos:[{src, frame, caption} \| {file, caption}]` (3-6), `phone:{src, s, e}`, `vo` | table par polaroids + phone |
+| `desktop` | `photo, title, lines:[..], file_name, vo` | case notes (sirf pakki baatein) |
+| `timejump` | `text: "6 YEARS LATER"`, `sub: "OCTOBER 13, 2026"` | laal time jump |
+| `news` | `paper, date, headline` (ASLI), `photo`, `stamp: "74 YEARS TO LIFE"`, `vo` | akhbar + sazaa stamp |
+**Commentary (`vo`)**: ~20-25% video. Har line 1-3 chhote jumle, story aage badhaye ("What happened next took less than a minute."),
+sirf pakki baatein. Asli awaaz (footage / 911) ke upar kabhi nahi — vo sirf aerial / freeze / evidence / desktop / news par.
+`caption_fix: {"Buco": "Foods Co"}` = whisper ki ghalti theek (captions mein).
+
+**Captions — student ki marzi (HARD: student se poocho kaunsa style):** poster `studio/templates/CAPTION-STYLES.jpg`
+```bash
+python3 studio/tools/dipro.py --captions                       # 10 styles: box yellow bold red green minimal typewriter yellowbox upper serif
+python3 studio/tools/dipro.py <project> --captions yellow      # edit.json "captions" mein save
+```
+Aur bariki: `"captions": {"style": "yellow", "size": 60, "y": 0.8, "font": "anton", "upper": true, "words": 4, "color": "#FFFFFF",
+"active": "#FFD400", "bg": "rgba(0,0,0,0.7)", "stroke": 4, "pop": true}` — jo student kahe woh badlo, phir `--still` se dikhao.
+Har student alag style + alag highlights → 1000 student ek case banayen to bhi video alag.
+
+**Highlights B templates mein bhi:** B02 B03 B04 B07 B10 B12 (`features: highlights`) — `build.py` khud shuru mein 10-15 s highlights
+lagata hai, `edit.json` ke `"highlights": [{"src", "s", "e", "text", "hot"}]` se (na ho to `cold_open` ke pehle 4). `--no-hook` = band.
 
 ## Qaide (HARD)
 | Rule | Detail |

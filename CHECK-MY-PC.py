@@ -26,6 +26,9 @@ if ff:
         line(f' {f} ' in flt, f'  ffmpeg {f}', 'ok' if f' {f} ' in flt else 'ye ffmpeg build adhoora hai (libass chahiye) — full build lagao')
 line(bool(shutil.which('ffprobe')), 'ffprobe', shutil.which('ffprobe') or 'ffmpeg ke saath aata hai')
 line(bool(shutil.which('git')), 'git', shutil.which('git') or 'https://git-scm.com')
+nd = shutil.which('node')
+line(bool(nd), 'node', (subprocess.run(['node', '-v'], capture_output=True, text=True).stdout.strip() if nd else
+                        'DI Pro (Remotion) ke liye: https://nodejs.org LTS' + ('' if WIN else '  (Mac: brew install node)')))
 
 print('\n=== 2. PYTHON PACKAGES ===')
 for mod, pipn in [('yt_dlp', 'yt-dlp'), ('faster_whisper', 'faster-whisper'), ('edge_tts', 'edge-tts'), ('PIL', 'Pillow')]:

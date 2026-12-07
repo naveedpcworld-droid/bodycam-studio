@@ -18,7 +18,8 @@
   "marks",
   "photos",
   "map",
-  "casecards"
+  "casecards",
+  "highlights"
  ],
  "caption": {
   "mode": "pop",

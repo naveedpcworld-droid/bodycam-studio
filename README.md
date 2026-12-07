@@ -48,6 +48,11 @@ Viral DNA license wali library mein aata hai: `library/THUMBNAIL-DNA.md`, `TITLE
 Text size + jagah competitors ke 151 viral thumbnails se naapi hui (medium, banday ke bagal mein). Har run par text + template + kaun dikhe random —
 1000 students ek hi case banayen to bhi thumbnails alag.
 
+**DI PRO (Remotion) — sab se upar:** narration + 3D ghoomta satellite + asli 911 waveform map par + freeze frame laal circle +
+evidence table (phone par footage) + time-jump + akhbar par sazaa stamp + shuru mein 10-15 s highlights. `python3 studio/tools/dipro.py <project>`
+(Node.js chahiye). **Captions apni marzi ke:** 10 styles (`studio/templates/CAPTION-STYLES.jpg`) + size / rang / jagah / font. Highlights
+B02 B03 B04 B07 B10 B12 mein bhi.
+
 ## Qaide
 - Asli awaaz kabhi mute nahi. Music nahi.
 - Sirf agency / DA / court ki original footage — competitor ki edited video kabhi nahi (copyright).

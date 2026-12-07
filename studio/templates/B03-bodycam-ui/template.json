@@ -12,5 +12,8 @@
   "size": 54,
   "y": 0.9,
   "outline": 4
- }
+ },
+ "features": [
+  "highlights"
+ ]
 }

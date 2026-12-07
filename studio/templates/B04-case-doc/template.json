@@ -6,7 +6,8 @@
  "features": [
   "map",
   "casecards",
-  "marks"
+  "marks",
+  "highlights"
  ],
  "card": {
   "label": "",

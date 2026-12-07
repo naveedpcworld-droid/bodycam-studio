@@ -20,5 +20,8 @@
   "size": 46,
   "y": 0.955,
   "outline": 3
- }
+ },
+ "features": [
+  "highlights"
+ ]
 }

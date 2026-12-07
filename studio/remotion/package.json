@@ -1,0 +1,12 @@
+{
+  "name": "bodycam-studio-dipro",
+  "private": true,
+  "description": "DI Pro renderer (Remotion). studio/tools/dipro.py isay khud chalata hai — haath se chalane ki zaroorat nahi.",
+  "dependencies": {
+    "@remotion/cli": "4.0.380",
+    "@remotion/media-utils": "4.0.380",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.380"
+  }
+}
