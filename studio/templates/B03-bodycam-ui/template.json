@@ -1,0 +1,16 @@
+{
+ "name": "Bodycam camera UI",
+ "about": "REC dot + BODY CAM label (upar left — asli AXON stamp right mein rehta hai). Asli body-worn camera feel — DUI / traffic / mixed stops.",
+ "bg": "blur",
+ "chrome": "bodycam",
+ "chrome_opts": {
+  "label": "BODY CAM"
+ },
+ "grade": "eq=contrast=1.05:saturation=0.92",
+ "caption": {
+  "mode": "chunk",
+  "size": 54,
+  "y": 0.9,
+  "outline": 4
+ }
+}

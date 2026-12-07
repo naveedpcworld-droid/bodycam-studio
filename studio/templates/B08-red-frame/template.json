@@ -1,0 +1,23 @@
+{
+ "name": "Red glowing frame",
+ "about": "Video box mein laal chamakta frame + label. Strong branding, thumbnail jaisa look.",
+ "bg": "blur",
+ "box": [
+  160,
+  120,
+  1600,
+  900
+ ],
+ "chrome": "frame",
+ "chrome_opts": {
+  "label": "FULL BODYCAM",
+  "accent": "E10600"
+ },
+ "caption": {
+  "mode": "pop",
+  "size": 58,
+  "y": 0.87,
+  "outline": 4,
+  "hl": "FF3B30"
+ }
+}

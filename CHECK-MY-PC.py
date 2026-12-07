@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""PC check — sab zaroori cheezein installed hain? (Mac + Windows)
+
+    python3 CHECK-MY-PC.py        (Windows: py CHECK-MY-PC.py)
+"""
+import importlib, os, platform, shutil, subprocess, sys
+
+OK, BAD, WARN = '✅', '❌', '⚠️ '
+WIN = platform.system() == 'Windows'
+bad = 0
+
+
+def line(ok, name, msg):
+    global bad
+    bad += 0 if ok else 1
+    print(f'{OK if ok else BAD} {name:<16} {msg}')
+
+
+print('\n=== 1. PROGRAMS ===')
+line(sys.version_info >= (3, 9), 'python', sys.version.split()[0] + ('' if sys.version_info >= (3, 9) else '  -> 3.10+ chahiye'))
+ff = shutil.which('ffmpeg')
+line(bool(ff), 'ffmpeg', ff or ('winget install Gyan.FFmpeg' if WIN else 'brew install ffmpeg'))
+if ff:
+    flt = subprocess.run(['ffmpeg', '-hide_banner', '-filters'], capture_output=True, text=True).stdout
+    for f in ('subtitles', 'loudnorm', 'boxblur', 'cropdetect'):
+        line(f' {f} ' in flt, f'  ffmpeg {f}', 'ok' if f' {f} ' in flt else 'ye ffmpeg build adhoora hai (libass chahiye) — full build lagao')
+line(bool(shutil.which('ffprobe')), 'ffprobe', shutil.which('ffprobe') or 'ffmpeg ke saath aata hai')
+line(bool(shutil.which('git')), 'git', shutil.which('git') or 'https://git-scm.com')
+
+print('\n=== 2. PYTHON PACKAGES ===')
+for mod, pipn in [('yt_dlp', 'yt-dlp'), ('faster_whisper', 'faster-whisper'), ('edge_tts', 'edge-tts'), ('PIL', 'Pillow')]:
+    try:
+        m = importlib.import_module(mod)
+        line(True, pipn, getattr(m, '__version__', '') or 'ok')
+    except Exception:
+        line(False, pipn, f'{"py" if WIN else "python3"} -m pip install -U {pipn}')
+
+print('\n=== 3. STUDIO ===')
+root = os.path.dirname(os.path.abspath(__file__))
+fonts = os.path.join(root, 'studio', 'assets', 'fonts')
+line(os.path.isdir(fonts) and len(os.listdir(fonts)) >= 4, 'fonts', fonts)
+lic = os.path.join(os.path.expanduser('~'), '.bc-studio', 'license.json')
+print(f'{OK if os.path.exists(lic) else WARN} {"license":<16} ' +
+      ('activated' if os.path.exists(lic) else 'abhi activate nahi — teacher se key lo: python3 tools/license.py activate BC-XXXX-XXXX-XXXX'))
+lib = os.path.join(root, 'library', 'videos.csv')
+print(f'{OK if os.path.exists(lib) else WARN} {"library":<16} ' + ('ready' if os.path.exists(lib) else 'license ke baad: python3 tools/license.py library'))
+conf = os.path.join(root, 'studio', 'config.env')
+print(f'{OK} {"voice":<16} ' + ('studio/config.env set' if os.path.exists(conf) else 'edge (FREE) default — keys ki zaroorat nahi'))
+print('\n' + ('✅ Sab theek. Claude se kaho: "bodycam video banao"' if not bad else f'❌ {bad} cheezein theek karni hain (upar dekho).'))

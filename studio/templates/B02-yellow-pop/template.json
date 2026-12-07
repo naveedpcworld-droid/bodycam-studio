@@ -1,0 +1,15 @@
+{
+ "name": "Yellow word-pop captions",
+ "about": "Bold yellow captions, bolta hua lafz highlight. Karens / sovereign / cocky driver \u2014 tez bahas wale stops.",
+ "bg": "blur",
+ "tag": true,
+ "caption": {
+  "mode": "pop",
+  "size": 66,
+  "hl": "FFD400",
+  "y": 0.9,
+  "outline": 5,
+  "upper": true,
+  "words": 4
+ }
+}

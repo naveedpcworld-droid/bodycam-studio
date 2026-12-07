@@ -1,0 +1,31 @@
+{
+ "name": "Desktop case-files window",
+ "about": "Footage ek media-player window mein + sticky note. 'Files dekh rahe hain' investigator feel.",
+ "bg": "color",
+ "bg_color": "1B2A3A",
+ "box": [
+  150,
+  110,
+  1240,
+  698
+ ],
+ "chrome": "desktop",
+ "chrome_opts": {
+  "title": "bodycam_unit14.mp4 - Media Player",
+  "clock_text": "2:14 AM",
+  "accent": "2D7FF9",
+  "notes": [
+   {
+    "x": 1460,
+    "y": 160,
+    "text": "Watch his right hand when he steps out"
+   }
+  ]
+ },
+ "caption": {
+  "mode": "chunk",
+  "size": 44,
+  "y": 0.86,
+  "outline": 3
+ }
+}

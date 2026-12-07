@@ -1,0 +1,20 @@
+{
+ "name": "Full case documentary (L5)",
+ "about": "Dr Insanity type: map intro + section cards (THE 911 CALL > THE BODYCAM > THE INTERROGATION > THE COURTROOM) + CASE DETAILS cards + red circles. Murder / big cases.",
+ "bg": "blur",
+ "tag": true,
+ "features": [
+  "map",
+  "casecards",
+  "marks"
+ ],
+ "card": {
+  "label": "",
+  "accent": "D0101E"
+ },
+ "caption": {
+  "mode": "chunk",
+  "size": 56,
+  "y": 0.92
+ }
+}

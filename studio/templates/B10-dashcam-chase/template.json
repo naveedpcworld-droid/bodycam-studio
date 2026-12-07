@@ -1,0 +1,17 @@
+{
+ "name": "Dashcam / chase",
+ "about": "DASHCAM · UNIT label + light bar (upar left). Chases / pursuits / PIT (action kabhi nahi katti).",
+ "bg": "blur",
+ "chrome": "dashcam",
+ "chrome_opts": {
+  "label": "DASHCAM  ·  UNIT 14"
+ },
+ "grade": "eq=contrast=1.08:saturation=0.85",
+ "caption": {
+  "mode": "chunk",
+  "font": "mono",
+  "size": 50,
+  "y": 0.86,
+  "outline": 3
+ }
+}

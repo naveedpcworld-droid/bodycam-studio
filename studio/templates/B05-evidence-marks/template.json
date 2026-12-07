@@ -1,0 +1,16 @@
+{
+ "name": "Evidence marks + photo cards",
+ "about": "Red circle / arrow + label at key moments (haath, gun, phone) + postcard photo cards. Bodycam + interrogation stories (L4).",
+ "bg": "blur",
+ "tag": true,
+ "features": [
+  "marks",
+  "photos"
+ ],
+ "caption": {
+  "mode": "pop",
+  "size": 60,
+  "y": 0.92,
+  "hl": "FF3B30"
+ }
+}

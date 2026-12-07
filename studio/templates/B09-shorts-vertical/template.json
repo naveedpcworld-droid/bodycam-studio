@@ -1,0 +1,31 @@
+{
+ "name": "Shorts / Reels 9:16",
+ "about": "1080x1920: footage beech mein, upar title, captions neeche. Clips ke liye --preview ke saath.",
+ "size": [
+  1080,
+  1920
+ ],
+ "bg": "blur",
+ "box": [
+  0,
+  500,
+  1080,
+  810
+ ],
+ "chrome": "vertical_band",
+ "caption": {
+  "mode": "pop",
+  "size": 84,
+  "y": 0.8,
+  "words": 3,
+  "upper": true,
+  "outline": 5
+ },
+ "hook": {
+  "size": 80,
+  "y": 0.7
+ },
+ "card": {
+  "size": 96
+ }
+}

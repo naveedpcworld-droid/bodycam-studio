@@ -1,0 +1,31 @@
+{
+ "name": "Courtroom / sentencing",
+ "about": "Letterbox + serif captions + lower-third (SENTENCING HEARING). Court / verdict / reaction cases.",
+ "bg": "color",
+ "bg_color": "000000",
+ "box": [
+  0,
+  130,
+  1920,
+  820
+ ],
+ "chrome": "courtroom",
+ "chrome_opts": {
+  "label": "SENTENCING HEARING",
+  "accent": "8C1D18"
+ },
+ "grade": "eq=contrast=1.06:saturation=0.9",
+ "caption": {
+  "mode": "chunk",
+  "font": "serif",
+  "size": 50,
+  "y": 0.955,
+  "outline": 0,
+  "color": "F2F2F2"
+ },
+ "hook": {
+  "font": "serif",
+  "size": 90,
+  "y": 0.04
+ }
+}

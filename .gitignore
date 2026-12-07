@@ -1,0 +1,15 @@
+# student ka apna kaam / keys — kabhi git mein nahi
+studio/projects/
+projects/
+studio/config.env
+config.env
+.env
+license.json
+# library teacher ke server se aati hai (license ke saath) — repo mein nahi
+library/*
+!library/README.md
+# misc
+__pycache__/
+*.pyc
+.DS_Store
+*.part

@@ -1,0 +1,12 @@
+{
+ "name": "Raw bodycam + white captions",
+ "about": "Sab se safe (L3). Poora frame asli footage, neeche white captions, upar-left chhota part tag (BODYCAM / 911 CALL). Har source par.",
+ "bg": "blur",
+ "tag": true,
+ "caption": {
+  "mode": "chunk",
+  "size": 58,
+  "y": 0.92,
+  "outline": 4
+ }
+}
