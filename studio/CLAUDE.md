@@ -20,7 +20,7 @@ python3 tools/license.py activate BC-XXXX-XXXX-XXXX
 | `library/top_viral.csv` | 178 sab se viral competitor videos + outlier score (har sub-niche) | kaun si video kyun viral gayi |
 | `library/VIRAL-KEYWORDS.md` | kaunse lafz title mein hon to video average se upar jati hai (killer, mom, cop, Karen, teen…) | viral topic chuno |
 | `library/TITLE-DNA.md` | har sub-niche ke winning title formulas | titles unhi ke style mein |
-| `library/THUMBNAIL-DNA.md` | viral thumbnails ka nichod + starred slang list | thumbnail unhi ke style mein |
+| `library/THUMBNAIL-DNA.md` | viral thumbnails ka nichod (asli lamha + starred slang) | thumbnail unhi ke style mein |
 | `library/competitors.csv` · `sources.csv` | 1,180 competitors (sub-niche, level L1-L5) · 600+ source channels (watermark check) | kaun kya bana raha hai |
 | `library/TEMPLATE-BREAKDOWN.md` | competitors ke editing levels L1-L5 | editing ideas |
 | `studio/templates/ALL-TEMPLATES.jpg` | 12 editing looks (B01-B12) | apna look chuno |
@@ -105,18 +105,30 @@ Final ke baad 6-8 frames dekho (`ffmpeg -ss`): captions, blur sahi jagah, koi wa
 
 ## 5. Thumbnail (student ka apna ChatGPT) — DNA: `library/THUMBNAIL-DNA.md` (pehle parho)
 `thumbnail.py` → `out/thumb/frames_sheet.jpg` (sab sources ke frames, `#n src:sec`) + `prompt.txt` + `slang_lines.txt`.
-- Bodycam frame ka look (AXON-style timestamp / fisheye), cop + suspect dono dikhen, action ka lamha
-- Text chhota-medium (2-6 lafz), safed + black outline, 1 lafz laal/peela
-- **HAR thumbnail par starred slang line (HARD).** Transcript ki asli gaali pehle; na ho to case ke hisaab se (`--text "GET THE F*CK OUT"`)
-- 6 styles (`--style`): **bodycam** (default) · **arrow** · **mugshot** · **split** · **label** (KARMA / ARRESTED) · **circle**. Har video par style badlo.
-Frame chuno → `prompt.txt` + woh frame → ChatGPT (image mode, 16:9). Ban-ne ke baad khud dekho: spelling / star sahi? Ghalat ho to correction do.
+Bodycam thumbnails = **asli lamha**, laal lafz / laal frame NAHI:
+- **Kaun dikhe — har dafa alag** (`--who`, na do to random; competitors ke 178 viral thumbnails ka hisaab): cop + banda 33% · sirf banda 30% ·
+  sirf cheez / scene (fake plate, gun, toota sheesha, papers) 22% · sirf cop 16%. `frames_sheet.jpg` se usi hisaab ka frame chuno.
+- **Variation (HARD):** 1000 student ek hi case banayen to bhi text + template alag. `--text` / `--style` na do to `thumbnail.py` khud random
+  chunta hai: text = transcript ki asli gaali ya **slang bank (1000+ lines, `studio/tools/slang.py`)**, template = 17 mein se (pichle 4 chhod kar), jagah bhi random (competitors wali 5 jagahon mein se).
+- Natural look, bodycam fisheye / asli AXON stamp theek. **Koi collage, podcast chehre, bade banners, laal lafz, colour borders, glow nahi.**
+- **HAR thumbnail par starred slang (HARD — owner).** Normal text kabhi nahi. Transcript ki asli gaali pehle (`slang_lines.txt`, jaise
+  "FOR NO F*CKING REASON!"); na ho to case ke hisaab se 2-6 lafz ("WHAT THE H*LL?", "GET THE F*CK OUT"). Quotes mein.
+- **Text size + jagah = competitors jaisi (HARD, 151 viral thumbnails ka naap):** sab se badi line ~12-15% oonchai (MEDIUM, banner nahi),
+  banday ke **bagal ki khaali jagah** mein (right / top-right / left-center / top-left, kinaron se thoda hat kar). Chehre par kabhi nahi. Apni marzi ka size nahi.
+- **17 templates** (`--style`, poster: `studio/templates/THUMB-TEMPLATES.jpg`): **yellow** · white · plain (sentence case, safed) · whiteyellow · lime ·
+  orange · oneword · stack · side · bottom · arrow · circle · inset · rec · zoom · action · emoji. **Har video par alag template** — ek par atko mat.
+- Frame mein chehra **saaf + sharp** ho (dhundla chehra = ChatGPT andaza lagata hai, aurat ko mard bana deta hai). Chehre / jins / umar bilkul frame jaise — badla to dobara. Plate number blur check karo.
+```bash
+python3 studio/tools/thumbnail.py <project> --at bodycam:85 --style yellow --text '"FOR NO F*CKING REASON!"'
+```
+Frame chuno → `prompt.txt` + woh frame → ChatGPT (image mode, 16:9). Ban-ne ke baad khud dekho: quote / spelling sahi? asli log? Ghalat ho to correction do.
 Koi naam / shehar nahi. Slurs (nasli / mazhabi) kabhi nahi. Bachon ke chehre kabhi nahi.
 
 ## Qaide (HARD)
 | Rule | Detail |
 |---|---|
 | Audio | **Asli awaaz hamesha** (−16 LUFS). Kabhi mute nahi. 911 calls bhi asli. |
-| VO | Optional, sirf intro / section / chapter cards par |
+| VO | Optional, kam: top channels ka median sirf **6.5%** video narration (pehle 2 min 0 s). Hook ke baad chhota intro, har part card 1 line, sirf 2-3 chapter, chhota outro (`edit.json` vo_plan) |
 | Music | kabhi nahi |
 | Footage | sirf agency / DA / court / raw originals — competitor ki edited video kabhi nahi |
 | Privacy | bachay / bystanders / plates blur |

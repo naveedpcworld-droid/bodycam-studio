@@ -186,7 +186,12 @@ E = {'sub': CASE.get('sub', 'mixed'), 'source_len': round(total, 1), 'target_len
      'parts': [{k: (v if k != 'keep' else [[round(s, 1), round(e, 1)] for s, e in v]) for k, v in p.items()} for p in parts],
      'hook': hook, 'intro_vo': '', 'title_card': '', 'chapters': chapters,
      'facts': {'charge': '', 'date': '', 'agency': '', 'subject': ''},
-     'blur': [], 'marks': [], 'photos': [], 'map': {}, 'case_cards': []}
+     'blur': [], 'marks': [], 'photos': [], 'map': {}, 'case_cards': [],
+     # VO kitni (2026-12-07 naap: 13 top bodycam channels, 1 viral video each): narration median 6.5% of video (~1.5 min / 39 min),
+     # ~5 blocks, pehle 2 min mein 0 s (hook = sirf asli footage). Is liye: hook ke BAAD chhota intro, har part card par 1 line,
+     # zyada-tar chapters khamosh (sirf 2-3 par line), chhota outro. Total ≈ 5-8% of video.
+     'vo_plan': {'intro_sec': 12, 'part_sec': 8, 'chapter_sec': 6, 'chapter_max': 3, 'outro_sec': 10, 'target_pct': 6.5,
+                 'placement': 'after hook (never over the hook), part cards, 2-3 chapter cards, outro'}}
 save_json(E, ep)
 print(f'sub-niche {E["sub"]} | sources {fmt_t(total)} -> target {fmt_t(target)}')
 for p in E['parts']:

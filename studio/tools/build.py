@@ -230,7 +230,7 @@ def video_graph(T, src_label, has_chrome, ass_file, dur_s, overlays=(), crop='',
     W, H = T['size']; bx, by, bw, bh = T['box']
     g = f'[{src_label}]setpts=PTS-STARTPTS,' + (f'crop={crop},' if crop else '') + f'fps={FPS},setsar=1'
     for k, (a0, b0, x, y, w, hh) in enumerate(blurs):   # faces / plates / kids: strong blur box, piece time
-        g += (f'[pb{k}];[pb{k}]split=2[pm{k}][pc{k}];[pc{k}]crop=w=iw*{w:.4f}:h=ih*{hh:.4f}:x=iw*{x:.4f}:y=ih*{y:.4f},boxblur=28:4[pz{k}];'
+        g += (f'[pb{k}];[pb{k}]split=2[pm{k}][pc{k}];[pc{k}]crop=w=iw*{w:.4f}:h=ih*{hh:.4f}:x=iw*{x:.4f}:y=ih*{y:.4f},boxblur=luma_radius=min(28\\,min(w\\,h)/2-1):luma_power=4:chroma_radius=min(28\\,min(cw\\,ch)/2-1):chroma_power=4[pz{k}];'
               f"[pm{k}][pz{k}]overlay=x=main_w*{x:.4f}:y=main_h*{y:.4f}:enable='between(t,{a0:.2f},{b0:.2f})'")
     g += ',split=2[a][b];'
     if T['bg'] == 'blur':
@@ -474,6 +474,9 @@ if __name__ == '__main__':
                     plan.append(('src', (k, ps, pe, None, P['label']), pe - ps)); body += pe - ps
             if a.preview and body >= a.preview:
                 break
+    if vo('outro') and not a.preview and E['parts'] and E['parts'][-1]['keep']:    # narrator ka aakhri context (competitors jaisa)
+        LP = E['parts'][-1]
+        plan.append(('card', (LP['src'], LP['keep'][-1][1] - 1, '', E.get('outro_title') or 'WHAT HAPPENED NEXT', vo('outro')), None))
 
     jobs = []
     for i, (kind, args, _) in enumerate(plan):

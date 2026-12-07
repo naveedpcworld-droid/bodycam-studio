@@ -2,21 +2,22 @@
 """Step 5 — thumbnail ke liye: case ke best frames (sab sources) + ChatGPT prompt + starred slang.
 
   python3 studio/tools/thumbnail.py <project>                          # out/thumb/frames_sheet.jpg + frame_XX.jpg + prompt.txt
-  python3 studio/tools/thumbnail.py <project> --style mugshot --text "YOU'RE F*CKING DONE"
+  python3 studio/tools/thumbnail.py <project> --style yellow --text '"FOR NO F*CKING REASON!"'
   python3 studio/tools/thumbnail.py <project> --at bodycam:123           # is source ke is second ka frame bhi
 
 ChatGPT (student ka apna account) mein: prompt.txt paste + chuna hua frame upload (+ optional style ref).
-Rules: 16:9, asli log (frame se), koi naam / shehar nahi, starred slang HAR thumbnail par. DNA: library/THUMBNAIL-DNA.md
+Rules: 16:9, asli lamha (cop + banda), asli quote, koi naam / shehar nahi, koi red lafz / collage nahi. DNA: library/THUMBNAIL-DNA.md
 """
 import argparse, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import proj_dir, load_json, dur, TEMPLATES, sources
+from common import proj_dir, load_json, save_json, dur, TEMPLATES, sources
 from PIL import Image, ImageDraw, ImageFont
 
 ap = argparse.ArgumentParser(); ap.add_argument('project'); ap.add_argument('--at', action='append', default=[], help='src:second')
-ap.add_argument('--text', help='thumbnail text (starred slang) — na do to transcript ki pehli gaali wali line')
-ap.add_argument('--style', choices=['bodycam', 'arrow', 'mugshot', 'split', 'label', 'circle'], default='bodycam',
+ap.add_argument('--text', help='thumbnail text = HAMESHA starred slang (transcript ki gaali, ya case ke hisaab se) — normal text nahi')
+ap.add_argument('--style', choices=['yellow', 'white', 'whiteyellow', 'lime', 'orange', 'oneword', 'stack', 'side', 'bottom', 'arrow', 'circle', 'inset', 'rec', 'zoom', 'action', 'emoji', 'plain'], default=None,
                help='thumbnail look — library/THUMBNAIL-DNA.md dekho')
+ap.add_argument('--who', choices=['both', 'suspect', 'object', 'cop'], help='thumbnail mein kaun (na do to random, competitors ke hisaab se)')
 a = ap.parse_args()
 d = proj_dir(a.project); E = load_json(os.path.join(d, 'edit.json'))
 SRC = {s['id']: s for s in sources(d) if os.path.exists(s['file']) and not s.get('audio_only')}
@@ -77,45 +78,91 @@ for ln in open(os.path.join(d, 'transcript.txt'), encoding='utf-8'):
     if not m:
         continue
     txt, hit = censor(m.group(2))
-    if hit and len(txt.split()) <= 9:
-        slang.append((m.group(1), txt.upper().rstrip('.')))
+    if not hit:
+        continue
+    w = txt.split()
+    if len(w) > 7:                        # lambi line: gaali ke aas paas ke 5-6 lafz
+        k = next(i for i, x in enumerate(w) if '*' in x)
+        w = w[max(0, k - 2):k + 4]
+    slang.append((m.group(1), ' '.join(w).upper().rstrip('.,') + ('!' if not w[-1].endswith(('?', '!')) else '')))
 open(os.path.join(td, 'slang_lines.txt'), 'w', encoding='utf-8').write(
     '\n'.join(f'[{t}] {x}' for t, x in slang) or '(transcript mein koi gaali nahi — quote / label use karo)')
 
-text = (a.text or (slang[0][1] if slang else '')).strip()
-if not text:
-    print('⚠️  transcript mein gaali nahi. Claude: case ke hisaab se 2-5 lafz ki STARRED slang line banao '
-          '(THUMBNAIL-DNA.md list se, jaise "SHE\'S F*CKING LYING", "YOU B*STARD", "WHAT THE H*LL?") aur dobara chalao: --text "..."')
-    text = 'WHAT THE H*LL?'
-STYLES = {   # competitors ke viral bodycam thumbnails ke 6 looks (data: library/THUMBNAIL-DNA.md)
-    'bodycam': '- Real BODY-WORN CAMERA look over the whole image: slightly wide-angle, small white timestamp + "BODY CAM" text in the\n'
-               '  top-right corner, tiny red REC dot. NO brand names, NO coloured side borders, NO glow.',
-    'arrow': '- One thin hand-drawn red arrow pointing at the key person or object (hands, gun, phone, bag). No frame, NO borders.',
-    'mugshot': '- Wide bodycam scene, plus a small sharp close-up of the suspect\'s face in a rounded box with a thin white outline in a\n'
-               '  corner (mugshot-style inset). A thin red arrow from the inset to the suspect in the scene.',
-    'split': '- Officer on one side (side / back view, uniform visible) and the suspect facing him reacting — the confrontation moment.\n'
-             '  The text is the line said between them. No frame, no borders.',
-    'label': '- ONE or two big label words instead of a sentence (like KAREN, SOVEREIGN, DRUNK, KILLER, with the swear word if any) next\n'
-             '  to the suspect, with a thin red arrow pointing at the suspect. Text height still ~12-15%.',
-    'circle': '- A red hand-drawn circle around the suspect\'s face or the key object (gun, bottle, licence, phone), plus small bodycam\n'
-              '  timestamp in a corner. No side borders, no glow.',
+# ---- variation (owner): 1000 students ek hi case banayen to bhi text + template alag — har run random ----
+import random, json as _json
+from slang import pick as _pick
+R = random.SystemRandom()
+sub = (load_json(os.path.join(d, 'case.json'), default={}) or {}).get('sub') or E.get('sub')
+bank = _pick(sub, 8)
+opts = [x for _, x in slang] + bank
+open(os.path.join(td, 'slang_lines.txt'), 'w', encoding='utf-8').write(
+    '# transcript ki asli gaaliyan:\n' + ('\n'.join(f'[{t}] {x}' for t, x in slang) or '(koi nahi)') +
+    '\n# slang bank (1000+ lines, har run naya random — studio/tools/slang.py):\n' + '\n'.join(bank))
+text = (a.text or R.choice(opts[:max(1, len(slang))] + bank[:4] if slang else bank)).strip()
+if '*' not in text:   # HARD (owner 2026-12-07): HAR thumbnail par starred slang — normal text kabhi nahi
+    print('⚠️  text mein starred slang nahi — slang_lines.txt se koi line lo, ya --text "..." (star ke saath). Abhi bank se le raha hoon.')
+    text = bank[0]
+used = os.path.join(td, 'used_styles.json'); U = load_json(used, default=[]) if os.path.exists(used) else []
+# SIZE + JAGAH = competitors ke 151 viral thumbnails ka naap (median 14%, zyada-tar 10-15%; text khaali jagah mein banday ke BAGAL mein)
+BIG = 'MEDIUM size like the top bodycam channels: biggest line only about 12-15% of image height (NOT huge, NOT a banner), 2-6 words per line'
+POS = R.choice([
+    'in the EMPTY space right next to the suspect (beside the head, upper-middle), never covering any face',
+    'in the empty area on the RIGHT side, upper-middle, with a margin from the edges, never covering any face',
+    'in the empty area on the LEFT side, centre height, with a margin from the edges, never covering any face',
+    'top-right empty area with a clear margin (about 8% from the top and right edges), never covering any face',
+    'top-left empty area with a clear margin (about 8% from the top and left edges), never covering any face',
+])
+STYLES = {   # 16 thumbnail templates (owner 2026-12-07): asli lamha + starred slang, text BARA (mobile), har video alag
+    'yellow': f'- TEXT: bold YELLOW letters, thick black outline, 2 lines, {POS}, {BIG}.',
+    'white': f'- TEXT: bold WHITE letters with black outline, 1-2 lines, {POS}, {BIG}.',
+    'plain': f'- TEXT: in quotation marks, sentence case (not all caps), plain WHITE clean sans-serif, no outline, soft shadow, like a calm quote, {POS}; {BIG}.',
+    'whiteyellow': f'- TEXT: 2 lines: first line big WHITE, second line (the swear part) even bigger YELLOW, both thick black outline, {POS}; {BIG}.',
+    'lime': f'- TEXT: bold LIME-GREEN letters with thick black outline, 2 lines, {POS}, {BIG}.',
+    'orange': f'- TEXT: bold ORANGE letters with thick black outline, 2 lines, {POS}, {BIG}.',
+    'oneword': '- TEXT: ONLY 1-2 words of the line (the swear part), a bit bigger (about 18% of image height), yellow with thick black outline, {POS}.'.replace('{POS}', POS),
+    'stack': f'- TEXT: 2-3 stacked short lines (white, last line yellow), black outline, {POS}; {BIG}.',
+    'side': f'- TEXT: 2-3 short lines in sentence case, plain WHITE clean sans-serif with a soft shadow (no heavy outline), in the empty wall / sky space beside the person; {BIG}.',
+    'bottom': f'- TEXT: yellow letters with black outline in the lower part beside the suspect (bottom-left or bottom-right empty area, margin from edges), 1-2 lines; {BIG}.',
+    'arrow': f'- TEXT: big yellow with thick black outline, {POS}. Plus ONE thick red arrow pointing at the suspect. {BIG}.',
+    'circle': f"- TEXT: big white with thick black outline, {POS}. Plus ONE thick red hand-drawn circle around the suspect's face. {BIG}.",
+    'inset': f"- Scene as is, plus ONE big round circle inset (white outline) in a bottom corner: sharp zoomed close-up of the suspect's face from the same frame. TEXT yellow, {POS}; {BIG}.",
+    'rec': f'- Camera-viewfinder look: white corner brackets, red "REC" dot top-left, battery icon. TEXT yellow with black outline, {POS}; {BIG}.',
+    'zoom': f"- Tighter crop: the suspect's face and reaction big (about half the image), the officer's shoulder / hand in the foreground. TEXT white + yellow, {POS}; {BIG}.",
+    'action': f'- The biggest action moment (hands on the suspect, door opened, window smashed, cuffs). TEXT yellow, {POS}; {BIG}.',
+    'emoji': f'- TEXT yellow with black outline, {POS}, plus ONE big shocked emoji (😳 or 🤯) next to the suspect. {BIG}.',
 }
+if not a.style:      # template bhi random — pichli dafa wala nahi
+    a.style = R.choice([k for k in STYLES if k not in U[-4:]] or list(STYLES))
+U.append(a.style); save_json(U[-20:], used)
 cue = STYLES[a.style]
-prompt = f"""Create a YouTube thumbnail, 16:9 (1280x720), photo-realistic, viral POLICE BODYCAM style.
-Use the uploaded frame as the real scene and the real people: keep their exact faces, hair, clothes, the place (street / car /
-house / store) and the police uniform. Do not invent different people.
-- The moment of conflict: officer and suspect close together, suspect reacting (shouting, smug, shocked, crying, resisting),
-  mid / waist-up framing so the scene is visible (NOT a face-only close-up).
-- Clean and sharp, but NATURAL: real skin texture, slight bodycam fisheye and grain, real night / flashlight / street lighting.
-  NOT plastic, NOT airbrushed, NOT glossy AI skin, no beauty filter, no HDR glow.
-- Text top area, NOT huge: biggest line about 12% of image height, white bold letters with a black outline,
-  the swear / key word in red. Write EXACTLY (keep the * censoring): "{text}"
+_sj = ((E.get('facts') or {}).get('subject') or '').strip()
+subj = ' Every person keeps EXACTLY the gender, face, age and hair they have in the uploaded frame (a woman stays a woman, a man stays a man).'
+WHO = {   # competitors ke 178 viral thumbnails ka hisaab: cop+banda 33% · sirf banda 30% · cheez/scene 22% · sirf cop 16%
+    'both': '- The REAL moment: the officer and the suspect BOTH visible, suspect reacting (arguing, smug, shocked, refusing, being pulled out). Mid shot, both faces clear.',
+    'suspect': '- ONLY the suspect (no officer in the picture, at most a hand / arm at the edge): their face and reaction big and clear, mid shot.',
+    'object': '- NO faces: the key OBJECT or scene of the case big and sharp (the fake plate, the papers, the gun, the smashed window, the car, the cuffs, the drugs).',
+    'cop': '- ONLY the officer (side / back view or face), at the key moment (drawing the gun, reaching in the window, shouting an order). The suspect not shown or tiny.',
+}
+if not a.who:
+    a.who = R.choices(list(WHO), weights=[33, 30, 22, 16])[0]
+who_cue = WHO[a.who]
+prompt = f"""Create a YouTube thumbnail, 16:9 (1280x720), photo-realistic, in the style of viral POLICE BODYCAM channels.
+Use the uploaded frame as the real scene and the real people: keep their exact faces, GENDER, age, hair, glasses, clothes, the place (car window,
+parking lot, street, hallway, doorway, store) and the police uniform. Do not swap or change any person (a man stays the same man), no extra people.{subj}
+- KEEP THE FRAME'S COMPOSITION: people stay exactly where they are in the frame (same position, same size, same camera angle). Do not move, re-crop or push anyone to the side. Only enhance + add the text.
+- Do NOT add anything that is not in the frame: no gun, knife, taser, blood, injury, handcuffs or action that did not happen. Only what the frame shows.
+{who_cue}
+- Bright, sharp, slightly more saturated daylight (or real night with police lights), but NATURAL: real skin texture, no plastic AI skin,
+  no beauty filter, no HDR glow, no cartoon. Keep the real body-camera fisheye feel.
+- NOT a composite collage, NOT podcast faces, NOT big banners or coloured boxes with titles, NO red words, NO coloured borders, NO glow.
 {cue}
-- Blur children's faces and licence plates. No real names, city names, case names, logos, watermarks, gore. Swear words ONLY censored with *.
+- The text is a censored swear line (bodycam slang). Write EXACTLY this text, keep every * exactly: {text}
+- Blur children's faces and licence plates. No real names, city names, logos, watermarks, gore. Swear words ONLY censored with *.
 """
 open(os.path.join(td, 'prompt.txt'), 'w', encoding='utf-8').write(prompt)
 print(f'✅ {len(paths)} frames + sheet: {td}/frames_sheet.jpg')
 print('   prompt:', os.path.join(td, 'prompt.txt'))
-print(f'   slang lines: {len(slang)} -> out/thumb/slang_lines.txt (doosri line chahiye to prompt.txt mein text badlo)')
-print(f'   style: {a.style}  (doosre: bodycam arrow mugshot split label circle — har video par alag try karo)')
-print('Claude: sheet dekh kar woh frame chuno jismein confrontation + chehra saaf ho; frame + prompt.txt -> ChatGPT. Ban-ne ke baad khud check karo.')
+print(f'   text: {text}   (aur options: out/thumb/slang_lines.txt — transcript {len(slang)} + bank {len(bank)})')
+print(f'   who: {a.who}  (frame aisa chuno jismein yehi ho)')
+print(f'   style: {a.style}  (doosre: 16 templates: studio/templates/THUMB-TEMPLATES.jpg — har video par alag, slang HAR style mein)')
+print('Claude: sheet se woh frame chuno jismein cop + banda dono hon aur banda react kar raha ho; frame + prompt.txt -> ChatGPT. Ban-ne ke baad khud check karo.')

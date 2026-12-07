@@ -6,6 +6,8 @@ Claude Code mein ye folder kholo aur likho:
 2. **"meri license key ye hai: BC-XXXX-XXXX-XXXX"** — activate + library download
 3. **"bodycam video banao"** — Claude poochega: sub-niche, case (link ya "tum dhoondo"), template, length
 
+**Voice-over:** FREE edge default. AI33 Pro ki awaaz chahiye → ai33.pro se API Key + Voice ID lo, Claude ko do ("meri ai33 key ye hai …"). Script DeepSeek se likhwani ho → apni OpenRouter / DeepSeek key Claude ko do.
+
 Pehli video se pehle `studio/templates/ALL-TEMPLATES.jpg` dekh lo — kaunsa look pasand hai.
 
 | Kaam | Kitna waqt (12-core Mac) |

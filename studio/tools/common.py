@@ -31,7 +31,7 @@ def cfg():
             if ln and not ln.startswith('#') and '=' in ln:
                 k, v = ln.split('=', 1)
                 c[k.strip()] = v.split(' #')[0].strip().strip('"')
-    for k in list(c) + ['VOICE_PROVIDER', 'AI33_KEY', 'AI84_KEY', 'ELEVENLABS_KEY']:
+    for k in list(c) + ['VOICE_PROVIDER', 'AI33_KEY', 'AI84_KEY', 'ELEVENLABS_KEY', 'SCRIPT_PROVIDER', 'SCRIPT_API_KEY']:
         if os.environ.get(k):
             c[k] = os.environ[k]
     return c

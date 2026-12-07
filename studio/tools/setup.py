@@ -7,6 +7,8 @@
 
 Purani settings KABHI overwrite nahi hoti — sirf jo key di wohi badalti hai.
 VOICE_PROVIDER: edge (FREE, default) | ai33 | ai84 | elevenlabs
+  AI33 Pro: ai33.pro -> Dashboard -> API Key (AI33_KEY) · Voices page -> Voice ID (AI33_VOICE)
+SCRIPT_PROVIDER: claude (default, Claude Code likhta hai) | openrouter | deepseek | custom  (+ SCRIPT_API_KEY / SCRIPT_MODEL / SCRIPT_BASE_URL)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +16,8 @@ from common import STUDIO
 
 CONF = os.path.join(STUDIO, 'config.env')
 KNOWN = ['VOICE_PROVIDER', 'EDGE_VOICE', 'EDGE_RATE', 'AI33_KEY', 'AI33_VOICE', 'AI33_SPEED', 'AI84_KEY', 'AI84_VOICE',
-         'AI84_MODEL', 'ELEVENLABS_KEY', 'ELEVENLABS_VOICE', 'ELEVENLABS_MODEL', 'CHANNEL_NAME']
+         'AI84_MODEL', 'ELEVENLABS_KEY', 'ELEVENLABS_VOICE', 'ELEVENLABS_MODEL', 'CHANNEL_NAME',
+         'SCRIPT_PROVIDER', 'SCRIPT_API_KEY', 'SCRIPT_BASE_URL', 'SCRIPT_MODEL']
 SECRET = ('KEY',)
 
 
