@@ -1,0 +1,30 @@
+{
+ "name": "Cold case (saal baad pakda gaya)",
+ "about": "Sab scenes: aerial, desktop, akhbar, evidence table, laal time-jump (\"8 YEARS LATER\"), naam tags. Thanda serif look. Jo case saalon baad hal hua.",
+ "bg": "blur",
+ "tag": false,
+ "grade": "eq=saturation=0.78:contrast=1.06",
+ "features": [
+  "coldopen",
+  "aerial",
+  "desktop",
+  "news",
+  "board",
+  "timejump",
+  "people",
+  "actualtag",
+  "casecards"
+ ],
+ "card": {
+  "label": "",
+  "accent": "B0121B",
+  "font": "serif",
+  "size": 104
+ },
+ "caption": {
+  "mode": "chunk",
+  "size": 52,
+  "y": 0.9,
+  "upper": true
+ }
+}

@@ -106,8 +106,9 @@ def list_templates():
 def load_template(tid):
     """'B3', 'B03' ya poora folder naam 'B03-bodycam-ui'. Student templates: S01-..."""
     def key(x):
-        x = x.split('-')[0].upper()
-        return x[:1], x[1:].lstrip('0')
+        import re
+        m = re.match(r'([A-Z]+)0*(\d+)$', x.split('-')[0].upper())
+        return (m.group(1), m.group(2)) if m else (x.upper(), '')
     for d in list_templates():
         if d == tid or key(d) == key(tid):
             t = json.load(open(os.path.join(TEMPLATES, d, 'template.json'), encoding='utf-8'))
@@ -153,7 +154,10 @@ SUBNICHES = {
 # source kinds inside one case — order = story order (Dr Insanity style)
 KINDS = {'911': 'THE 911 CALL', 'dispatch': 'THE DISPATCH', 'cctv': 'THE SURVEILLANCE', 'dashcam': 'THE DASHCAM',
          'bodycam': 'THE BODYCAM', 'helicopter': 'THE CHASE', 'interrogation': 'THE INTERROGATION', 'jail': 'THE BOOKING',
-         'court': 'THE COURTROOM', 'sentencing': 'THE SENTENCING', 'briefing': 'THE BRIEFING'}
+         'court': 'THE COURTROOM', 'sentencing': 'THE SENTENCING', 'briefing': 'THE BRIEFING',
+         'broll': 'THE SCENE', 'interview': 'THE INTERVIEW'}
+# broll = agency / DA ki jaari ki hui scene / evidence / drone video; interview = family / detective ka asli interview
+# (sirf agency, DA, court ya family ka apna channel — TV news package kabhi nahi)
 ORDER = list(KINDS)
 
 

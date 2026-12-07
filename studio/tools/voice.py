@@ -137,6 +137,7 @@ if __name__ == '__main__':
     prov = a.provider or C.get('VOICE_PROVIDER') or 'edge'
     blocks = ([('intro', E.get('intro_vo', ''))] + [(f'part{i + 1:02d}', p.get('vo', '')) for i, p in enumerate(E.get('parts', []))] +
               [(f'ch{i + 1:02d}', c.get('vo', '')) for i, c in enumerate(E.get('chapters', []))] +
+              [(f'sc{i + 1:02d}', c.get('vo', '')) for i, c in enumerate(E.get('scenes', []))] +
               [('outro', E.get('outro_vo', ''))])
     blocks = [(i, t.strip()) for i, t in blocks if t and t.strip()]
     if not blocks:

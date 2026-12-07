@@ -23,7 +23,7 @@ python3 tools/license.py activate BC-XXXX-XXXX-XXXX
 | `library/THUMBNAIL-DNA.md` | viral thumbnails ka nichod (asli lamha + starred slang) | thumbnail unhi ke style mein |
 | `library/competitors.csv` · `sources.csv` | 1,180 competitors (sub-niche, level L1-L5) · 600+ source channels (watermark check) | kaun kya bana raha hai |
 | `library/TEMPLATE-BREAKDOWN.md` | competitors ke editing levels L1-L5 | editing ideas |
-| `studio/templates/ALL-TEMPLATES.jpg` | 12 editing looks (B01-B12) | apna look chuno |
+| `studio/templates/ALL-TEMPLATES.jpg` | 17 editing looks (B01-B12 + Dr Insanity DI01-DI05) | apna look chuno |
 | `studio/projects/<naam>/out/` | FINAL.mp4 + thumb/ + metadata.md | tayyar video |
 Phir poochho: "pehli video banayein? link hai ya main viral case dhoondun?" — aur `top_viral.csv` / `VIRAL-KEYWORDS.md` se 5 case ideas do.
 Library ki files kabhi kisi ko share / upload / GitHub par mat daalo (license band ho jata hai).
@@ -32,7 +32,7 @@ Library ki files kabhi kisi ko share / upload / GitHub par mat daalo (license ba
 `python3 tools/find_case.py subs` → 12 sub-niches (har ek ka level, length, default template, kitni sources library mein):
 | sub | kya | length | template |
 |---|---|---|---|
-| murder | 911 → bodycam → interrogation → court, poori kahani | 25-60 min | B04 case doc |
+| murder | 911 → bodycam → interrogation → court, poori kahani | 25-60 min | B04 case doc · DI01-DI05 (gather.py GATE pass ho to) |
 | interrogation | bodycam + interview room | 20-50 | B05 |
 | court | sentencing / verdict reactions (+ bodycam) | 15-40 | B11 |
 | dui | DUI / traffic stops, field sobriety | 12-30 | B03 |
@@ -124,6 +124,55 @@ python3 studio/tools/thumbnail.py <project> --at bodycam:85 --style yellow --tex
 ```
 Frame chuno → `prompt.txt` + woh frame → ChatGPT (image mode, 16:9). Ban-ne ke baad khud dekho: quote / spelling sahi? asli log? Ghalat ho to correction do.
 Koi naam / shehar nahi. Slurs (nasli / mazhabi) kabhi nahi. Bachon ke chehre kabhi nahi.
+
+## 6. Dr Insanity level — DI01-DI05 (sirf poore case par, GATE ke saath)
+Dr Insanity (116 videos, ~15M median views) ka DNA: **cold open** (sab se zabardast 4-8 lines) → channel naam sting → **satellite
+aerial** (waqt + jagah label) jis par **asli 911** chalti hai (cyan waveform + captions) → bodycam / dashcam / interrogation / court,
+har banday par **photo + naam tag**, **[ACTUAL FOOTAGE / RECORDING]** tag, **akhbar ki kataran** (asli headline), **laal time-jump**
+("6 YEARS LATER"), **evidence table** (polaroids + laal dhaage), **desktop** (photo viewer + case notes), case cards. Narration kam.
+| template | kis ke liye |
+|---|---|
+| DI01-insanity-classic | sab kuch — murder / bade cases |
+| DI02-aerial-timeline | jagah-ba-jagah kahani (chase, missing person) |
+| DI03-desktop-investigator | files / notes / akhbar — interrogation, cold case |
+| DI04-evidence-board | saboot (photos, circles) — shooting, fraud |
+| DI05-cold-case | saalon baad pakda — sab scenes, thanda look |
+**Har student alag DI template chune** (same edit.json har DI template par chalti hai — jo scene us template mein nahi woh skip).
+
+**Step 1 — GATHER + GATE (HARD):**
+```bash
+python3 studio/tools/gather.py <project> --case "<naam ya agency case number>" --agency "<police dept>" --place "<shehar>"
+```
+→ `case/GATHER.md` (har kind ki videos, ✅ agency/court · ⚠️ TV/anjaan · ❌ competitor / TV news) + faisla:
+✅ **PASS** = agency/court originals mein footage + kahani (911 / interrogation / court / sentencing) + kul 4+ kinds → DI banao.
+⚠️ **CHECK** = sirf TV/anjaan channels par → har video ke frames dekho, saaf original na mile to REJECT.
+❌ **REJECT** → **ye case DI mein mat banao** — student ko batao kya missing hai, doosra case suggest karo (ya B-template).
+
+**Step 2 — EGO Lite se scrape (Claude khud, `ego-browser` skill):** case ka naam / case number search karo →
+agency ki OIS / incident page, DA press release (conviction / sentence, tareekhein, judge), 1-2 akhbar ki **asli headline + paper + tareekh**,
+jagah (address → aerial). Agency / DA / family ki jaari ki hui photo ho to `photos/` mein; har URL `photos/SOURCES.txt` mein.
+Photo na mile to footage ka frame (`{"frame": sec}`). **Kuch bhi khud se nahi** — headline / tareekh / sazaa sirf scraped.
+Kaam khatam → `task.finish({keep: []})`.
+
+**Step 3 — fetch:** har kind `fetch.py --kind` (911 · dispatch · dashcam · bodycam (har officer alag id) · helicopter · cctv ·
+interrogation · interview · court · sentencing · briefing · broll). broll / interview = sirf agency / DA / court / family ka apna channel.
+
+**Step 4 — edit.json mein DI layers** (plan.py ke baad):
+- `cold_open`: `[{"src", "s", "e"}]` 4-8 lines, har ek 4-12 s (gun / "drop it" / chhota confession / sentence) — hook ki jagah.
+- `scenes`: `[{"type", "src", "at", ...}]` (`src`+`at` = kahani mein kahan; `"pos": "intro"` = sting ke foran baad)
+  - `aerial`: `"place"` (address) ya `"lat"/"lon"`, `"time": "4:38 PM"`, `"label"`, `"sub"`, `"audio": {"src": "911", "s": 0, "e": 40}`
+    (asli 911 map par), `"photo"` + `"name"` (caller / suspect inset)
+  - `desktop`: `"photo"`, `"lines": [...]` (sirf pakki baatein), `"title": "POSSIBLE SUSPECT"`
+  - `board`: `"photos": [{"frame": sec, "src"?: ..., "caption": "THE GUN"} | "photos/x.jpg"]` 3-6
+  - `news`: `"paper"`, `"date"`, `"headline"` (ASLI), `"photo"`
+  - `timejump`: `"text": "6 YEARS LATER"`, `"sub": "NOVEMBER 13, 2026"` — sirf pakki tareekhon se
+  - har scene par optional `"vo"` (chhota) → `voice.py` `sc01.mp3 ...`
+- `people`: `[{"src", "at", "dur": 5, "name": "THE SUSPECT", "frame": sec | "file": "photos/x.jpg"}]` — asli naam sirf agar
+  agency / DA ne jaari kiya; bachay / bystanders kabhi nahi.
+```bash
+python3 studio/tools/build.py <project> --template DI01 --preview 90
+python3 studio/tools/build.py <project> --template DI01
+```
 
 ## Qaide (HARD)
 | Rule | Detail |

@@ -1,0 +1,26 @@
+{
+ "name": "Aerial case timeline",
+ "about": "Har bade moment se pehle satellite view (time + jagah label), red time-jump cards, naam tags. Kahani jagah-ba-jagah. Missing person / chase / murder.",
+ "bg": "blur",
+ "tag": true,
+ "grade": "eq=saturation=0.92:contrast=1.04",
+ "features": [
+  "coldopen",
+  "aerial",
+  "timejump",
+  "people",
+  "actualtag",
+  "casecards",
+  "map"
+ ],
+ "card": {
+  "label": "PART",
+  "accent": "E01E1E"
+ },
+ "caption": {
+  "mode": "pop",
+  "size": 56,
+  "y": 0.91,
+  "hl": "FFD400"
+ }
+}

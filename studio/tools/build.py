@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (proj_dir, load_json, load_template, dur, has_audio, h264_args, need_ffmpeg, font, ass_path,
                     cat_path, fmt_t, FPS, ASSETS)
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
-import extras
+import extras, di
 
 FAMILY = {'bold': 'Anton', 'sans': 'Inter', 'serif': 'Playfair Display', 'mono': 'Courier Prime'}
 DEF = {'size': [1920, 1080], 'bg': 'blur', 'bg_color': '0B0B0D', 'box': None, 'grade': '', 'chrome': 'none', 'chrome_opts': {},
@@ -367,6 +367,13 @@ if __name__ == '__main__':
                 print(f'{k}: black bars hata rahe hain (crop {CR[k]})')
     save_json(CR, cj)
     extras.pil_font, extras.wrap = pil_font, wrap
+    di.pil_font, di.wrap = pil_font, wrap
+    di.SRCMAP = {k: (v['file'], CR.get(k, '')) for k, v in SRC.items()}
+    T['features'] = list(T.get('features') or [])
+    if 'people' in T['features'] and E.get('people'):      # naam + photo tag jab banday ka zikr ho (Dr Insanity)
+        E['photos'] = (E.get('photos') or []) + [dict(p, caption=p.get('name', ''), side=p.get('side', 'left')) for p in E['people']]
+        if 'photos' not in T['features']:
+            T['features'].append('photos')
     bx_, by_, bw_, bh_ = T['box']
     def disp(k):
         sw0, sh0 = (map(int, CR[k].split(':')[:2]) if CR[k] else video_size(SRC[k]['file']))
@@ -399,6 +406,9 @@ if __name__ == '__main__':
         txt += extras.mark_events(T, only(k, 'marks'), s, e, disp(k), ev, esc, ass_col)
         if T['tag'] and tag:
             txt += ev(0, e - s, 'Tag', esc(tag.replace('THE ', '')), 2)
+        if 'actualtag' in FE and not hook_text:                 # [ACTUAL RECORDING] chhota tag (Dr Insanity)
+            txt += ev(0, e - s, 'Hook', '{\\an1\\pos(36,%d)\\fs30\\bord2\\shad0\\1c&HE6E6E6&}[ACTUAL %s]'
+                      % (T['size'][1] - 34, 'RECORDING' if SRC[k].get('audio_only') else 'FOOTAGE'), 2)
         if T['clock'] and not SRC[k].get('audio_only'):
             for j in range(int(e - s) + 1):
                 cs = int(T['clock_start'] + s + j)
@@ -431,10 +441,52 @@ if __name__ == '__main__':
                          blurs=blurs_for(k, a.still, a.still + 6))
         print('✅', out); sys.exit()
 
+    FD = ass_path(os.path.join(ASSETS, 'fonts'))
+
+    def scene_job(S, vof, out):
+        """Dr Insanity scenes (di.py): aerial / desktop / board / news / timejump."""
+        t = S['type']; png = out + '.png'; k = sid_of(S); sf = SRC[k]['file'] if k in SRC else None; cr = CR.get(k, '')
+        A = S.get('audio'); audio = None; assf = None
+        d_ = S.get('dur', 6.0 if t != 'timejump' else 3.5)
+        if A:
+            ak = A['src']
+            if ak not in SRC:
+                raise RuntimeError(f"scene audio source '{ak}' nahi mili")
+            audio = (SRC[ak]['file'], A['s'], A['e']); d_ = A['e'] - A['s']
+            assf = out + '.ass'
+            open(assf, 'w', encoding='utf-8').write(ass_header(T) + ''.join(caption_events(T, WORDS[ak], A['s'], A['e'])))
+        elif vof:
+            d_ = max(d_, dur(vof) + 0.8)
+        if t == 'aerial':
+            di.aerial_png(T, S, png, extras.map_png, out)
+            if S.get('photo'):
+                im = Image.open(png).convert('RGBA'); c = di.person_card(d, S['photo'], S.get('name', ''), w=300, src_file=sf, crop=cr)
+                im.alpha_composite(c, (im.width - c.width - 60, 60)); im.convert('RGB').save(png)
+        elif t == 'desktop':
+            di.desktop_png(T, S, d, png, sf, cr)
+        elif t == 'board':
+            di.board_png(T, S, d, png, sf, cr)
+        elif t == 'news':
+            di.news_png(T, S, d, png, sf, cr)
+        elif t == 'timejump':
+            di.timejump_png(T, S, png)
+        di.render_scene(T, png, out, d_, h264_args, AUD, ass_path(assf) if assf else None, FD, audio=audio, vo=None if audio else vof,
+                        wave=bool(audio), push=t != 'timejump')
+        for f in (png, assf):
+            if f and os.path.exists(f):
+                os.remove(f)
+
     # ---- piece list: hook -> map -> title/intro -> [section card -> (chapter / case cards) + source pieces] per part
     plan = []
     hk = E.get('hook') or {}
-    if not a.no_hook and hk.get('e', 0) > hk.get('s', 0):
+    CO = [c for c in (E.get('cold_open') or []) if c.get('e', 0) > c.get('s', 0)] if 'coldopen' in FE else []
+    if CO and not a.no_hook:                       # Dr Insanity: 4-8 sab se zabardast lines -> channel naam sting
+        for c in CO:
+            plan.append(('src', (sid_of(c), c['s'], c['e'], c.get('text', ''), ''), c['e'] - c['s']))
+        plan.append(('sting', (cfg().get('CHANNEL_NAME') or E.get('title_card') or 'THE FULL CASE',), None))
+        if not cfg().get('CHANNEL_NAME') and not os.path.exists(os.path.join(d, 'vo', 'intro.mp3')):
+            E['title_card'] = None                      # sting ne hi title dikha diya — dobara nahi
+    elif not a.no_hook and hk.get('e', 0) > hk.get('s', 0):
         plan.append(('src', (sid_of(hk), hk['s'], hk['e'], hk.get('text', ''), ''), hk['e'] - hk['s']))
     if 'map' in FE and E.get('map'):
         plan.append(('map', (E['map'],), None))
@@ -443,6 +495,13 @@ if __name__ == '__main__':
         p = os.path.join(vo_dir, name + '.mp3'); return p if os.path.exists(p) else None
     if E.get('title_card') or vo('intro'):
         plan.append(('card', (sid_of(hk), hk.get('e', 0), '', E.get('title_card') or 'THE FULL CASE', vo('intro')), None))
+    SC = [dict(x, n=i + 1) for i, x in enumerate(E.get('scenes') or []) if x.get('type') in FE]
+    skipped = sorted({x.get('type') for x in E.get('scenes') or []} - FE)
+    if skipped:
+        print(f'ℹ️  template {tj["id"]} mein ye scenes nahi: {", ".join(map(str, skipped))} (doosra DI template try karo)')
+    for x in SC:
+        if x.get('pos') == 'intro':
+            plan.append(('scene', (x, vo(f'sc{x["n"]:02d}')), None))
     chn = 0; body = 0.0; multi = len(E['parts']) > 1
     for pi, P in enumerate(E['parts']):
         k = P['src']
@@ -451,8 +510,11 @@ if __name__ == '__main__':
         if multi or P.get('vo'):
             plan.append(('card', (k, P['keep'][0][0] if P['keep'] else 0, f'PART {pi + 1}', P['label'], vo(f'part{pi + 1:02d}')), None))
         chaps = sorted([dict(c, kind='chapter') for c in E.get('chapters', []) if sid_of(c) == k] +
-                       ([dict(c, kind='case') for c in E.get('case_cards', []) if sid_of(c) == k] if 'casecards' in FE else []),
-                       key=lambda c: c['at']); ci = 0
+                       ([dict(c, kind='case') for c in E.get('case_cards', []) if sid_of(c) == k] if 'casecards' in FE else []) +
+                       [dict(c, kind='scene') for c in SC if c.get('pos') not in ('intro', 'end') and sid_of(c) == k and 'at' in c],
+                       key=lambda c: c['at'])
+        lo = min((x[0] for x in P['keep']), default=0) - 0.01; hi = max((x[1] for x in P['keep']), default=0)
+        chaps = [c for c in chaps if lo <= c['at'] < hi]; ci = 0          # same source do parts mein ho to scene dobara na aaye
         for s, e in P['keep']:
             cuts = [s] + [c['at'] for c in chaps if s < c['at'] < e - 2] + [e]
             for j in range(len(cuts) - 1):
@@ -461,6 +523,8 @@ if __name__ == '__main__':
                     c = chaps[ci]
                     if c['kind'] == 'case':
                         plan.append(('case', (k, c['at'], c.get('title', 'CASE DETAILS'), c.get('lines', [])), None))
+                    elif c['kind'] == 'scene':
+                        plan.append(('scene', (c, vo(f'sc{c["n"]:02d}')), None))
                     else:
                         chn += 1
                         lab = f"{T['card']['label']} {chn}" if T['card']['label'] else ''
@@ -474,6 +538,10 @@ if __name__ == '__main__':
                     plan.append(('src', (k, ps, pe, None, P['label']), pe - ps)); body += pe - ps
             if a.preview and body >= a.preview:
                 break
+    if not a.preview:
+        for x in SC:
+            if x.get('pos') == 'end':                       # time-jump / akhbar / sazaa — aakhir mein
+                plan.append(('scene', (x, vo(f'sc{x["n"]:02d}')), None))
     if vo('outro') and not a.preview and E['parts'] and E['parts'][-1]['keep']:    # narrator ka aakhri context (competitors jaisa)
         LP = E['parts'][-1]
         plan.append(('card', (LP['src'], LP['keep'][-1][1] - 1, '', E.get('outro_title') or 'WHAT HAPPENED NEXT', vo('outro')), None))
@@ -493,6 +561,17 @@ if __name__ == '__main__':
                 png = out + '.png'; extras.map_png(T, M, png)
                 render_card(T, png, None, out, extras.map_pin_ass(T, ass_header(T), ev), min_d=5.0); os.remove(png)
             jobs.append((out, job))
+        elif kind == 'sting':
+            out = os.path.join(parts, f'{i:04d}_sting_{h(tkey, args)}.mp4')
+            def job(name=args[0], out=out):
+                png = out + '.png'; di.sting_png(T, name, png)
+                di.render_scene(T, png, out, 2.6, h264_args, AUD, push=False); os.remove(png)
+            jobs.append((out, job))
+        elif kind == 'scene':
+            S, vof = args
+            vk = h(open(vof, 'rb').read()) if vof else ''
+            out = os.path.join(parts, f'{i:04d}_scene_{h(tkey, S, vk)}.mp4')
+            jobs.append((out, lambda S=S, vof=vof, out=out: scene_job(S, vof, out)))
         elif kind == 'case':
             k, at, title, lines = args
             out = os.path.join(parts, f'{i:04d}_case_{h(tkey, k, at, title, lines)}.mp4')

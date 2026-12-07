@@ -1,0 +1,27 @@
+{
+ "name": "Desktop investigator",
+ "about": "Computer desktop scenes: photo viewer + case notes window (\"POSSIBLE SUSPECT\"), akhbar ki kataran, evidence table, naam tags. Detective files khol raha hai wala feel. Interrogation / cold case.",
+ "bg": "blur",
+ "tag": false,
+ "features": [
+  "coldopen",
+  "desktop",
+  "news",
+  "board",
+  "people",
+  "actualtag",
+  "marks"
+ ],
+ "card": {
+  "label": "",
+  "accent": "2D7FF9",
+  "font": "sans",
+  "size": 100
+ },
+ "caption": {
+  "mode": "chunk",
+  "size": 50,
+  "y": 0.9,
+  "box": true
+ }
+}

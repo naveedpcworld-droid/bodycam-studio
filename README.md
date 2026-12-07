@@ -33,8 +33,13 @@ Baqi sab Claude chalata hai: `fetch (har source) → plan → (voice) → build 
 Output: `studio/projects/<naam>/out/FINAL.mp4` + `out/thumb/` + `out/metadata.md`
 
 ## Templates
-`studio/templates/ALL-TEMPLATES.jpg` — 12 looks (B01-B12): raw white, yellow pop, bodycam camera UI, case doc (map +
+`studio/templates/ALL-TEMPLATES.jpg` — 17 looks (B01-B12 + DI01-DI05): raw white, yellow pop, bodycam camera UI, case doc (map +
 case cards), evidence marks, desktop files, case-file panel, red frame, Shorts 9:16, dashcam chase, courtroom, investigation desk.
+**Dr Insanity level (DI01-DI05):** cold open → channel sting → satellite aerial + asli 911 (waveform) → bodycam / dashcam / heli /
+CCTV / court, naam tags, [ACTUAL FOOTAGE] tags, akhbar ki kataran, laal time-jump, evidence table, desktop case notes.
+Pehle `studio/tools/gather.py` case ke saare hisse dhoondta hai (agency / DA / court originals) — **GATE pass na ho to woh case DI mein nahi banta.**
+Headlines / tareekhein / sazaa Claude EGO Lite browser se scrape karta hai (kuch khud se nahi).
+
 Apna template banana: `studio/docs/TEMPLATES.md`.
 
 ## Thumbnail

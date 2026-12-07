@@ -1,0 +1,28 @@
+{
+ "name": "Dr Insanity classic (L5)",
+ "about": "Cold open (best lines) -> channel sting -> satellite aerial + asli 911 (waveform) -> bodycam / interrogation / court, naam-photo tags, [ACTUAL] tags, akhbar, time-jump, evidence table, case cards, red circles. Murder / bade cases.",
+ "bg": "blur",
+ "tag": false,
+ "features": [
+  "coldopen",
+  "aerial",
+  "people",
+  "actualtag",
+  "timejump",
+  "desktop",
+  "news",
+  "board",
+  "casecards",
+  "marks"
+ ],
+ "card": {
+  "label": "",
+  "accent": "C8101A"
+ },
+ "caption": {
+  "mode": "chunk",
+  "size": 54,
+  "y": 0.9,
+  "outline": 4
+ }
+}

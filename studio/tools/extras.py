@@ -141,6 +141,9 @@ def map_png(T, M, path, zoom=12):
             if t:
                 lab.alpha_composite(t.convert('RGBA'), ((tx - x0) * ts, (ty - y0) * ts))
     from PIL import ImageEnhance
+    if M.get('natural'):                       # di.py aerial: asli rang, koi label / vignette nahi
+        ox, oy = int(px - x0 * ts - W / 2), int(py - y0 * ts - H / 2)
+        big.crop((ox, oy, ox + W, oy + H)).save(path); return
     big = ImageEnhance.Brightness(ImageEnhance.Color(big).enhance(0.55)).enhance(0.5).convert('RGBA')
     big.alpha_composite(lab); big = big.convert('RGB')
     ox, oy = int(px - x0 * ts - W / 2), int(py - y0 * ts - H / 2)

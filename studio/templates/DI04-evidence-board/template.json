@@ -1,0 +1,26 @@
+{
+ "name": "Evidence board",
+ "about": "Lakdi ki table par asli photos + laal dhaage, red circles / arrows, photo postcards, case cards. Saboot pe chalti kahani. Murder / shooting / fraud.",
+ "bg": "blur",
+ "tag": true,
+ "grade": "eq=saturation=0.95:gamma_r=1.03",
+ "features": [
+  "coldopen",
+  "board",
+  "marks",
+  "photos",
+  "casecards",
+  "people",
+  "timejump"
+ ],
+ "card": {
+  "label": "EVIDENCE",
+  "accent": "D99A00"
+ },
+ "caption": {
+  "mode": "pop",
+  "size": 54,
+  "y": 0.91,
+  "hl": "FFB000"
+ }
+}
