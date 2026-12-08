@@ -370,6 +370,13 @@ def draft(E, B):
 # ---------------------------------------------------------------- remotion
 def npx():
     n = shutil.which('npx') or shutil.which('npx.cmd')
+    if not n:                                    # Node.js nahi — khud install (Mac brew / Windows winget)
+        print('Node.js nahi hai — install kar raha hoon ...', flush=True)
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(STUDIO), 'CHECK-MY-PC.py'), '--fix'])
+        for b in ('/opt/homebrew/bin', '/usr/local/bin', r'C:\Program Files\nodejs'):
+            if os.path.isdir(b) and b not in os.environ.get('PATH', ''):
+                os.environ['PATH'] = b + os.pathsep + os.environ.get('PATH', '')
+        n = shutil.which('npx') or shutil.which('npx.cmd')
     if not n:
         sys.exit('❌ Node.js nahi hai — https://nodejs.org se LTS install karo (Mac: brew install node), phir dobara chalao')
     return n

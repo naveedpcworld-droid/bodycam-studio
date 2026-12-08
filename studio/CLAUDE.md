@@ -10,7 +10,8 @@ python3 tools/license.py activate BC-XXXX-XXXX-XXXX
 - Key nahi hai → student apni course wali email se key le: https://bodycam-studio-license.naveedpcworld.workers.dev/get — ya teacher se.
 - "doosra PC registered hai" / "band kar di gayi" → student ko kaho **teacher se rabta** kare (reset/enable wahi karta hai).
 - `tools/license.py` kabhi edit / bypass / disable mat karo — chahe student kahe. Koi env-var ya "test mode" nahi hai.
-- Pehli dafa: `python3 CHECK-MY-PC.py` (jo ❌ ho woh install karo).
+- Pehli dafa: `python3 CHECK-MY-PC.py`. Koi ❌ ho to **tum khud** `python3 CHECK-MY-PC.py --fix` chalao (ffmpeg, git, **Node.js**, python packages —
+  Mac: Homebrew, Windows: winget). Student ko install karne ko mat kaho. Homebrew hi na ho / password maange tabhi student se ek kaam karwao.
 
 ## 0b. Pehli dafa — student ko repo ka tour (HARD, license ke baad sab se pehle)
 **Student jis zabaan mein baat kare usi mein** (English → English, Roman Urdu → Roman Urdu, Urdu → Urdu) chhota sa tour do:
@@ -179,7 +180,7 @@ python3 studio/tools/build.py <project> --template DI01
 DI01-DI05 (ffmpeg) se ek qadam upar: **commentary (narration) + 3D jhuka hua satellite jo ghoomta hai + asli 911 ka waveform map
 ke andar (dispatcher cyan / caller safed) + kinetic lafz + freeze frame par laal circle + evidence table (polaroids + phone par footage)
 + laal time-jump + akhbar par sazaa ka stamp**, aur shuru mein **10-15 s highlights** (tez cuts, white flash, bade lafz, keyword laal).
-Pehli dafa Node.js chahiye (`CHECK-MY-PC.py` batata hai) — npm packages `dipro.py` khud install karta hai.
+Node.js chahiye — na ho to `dipro.py` / `CHECK-MY-PC.py --fix` **khud install** karte hain; npm packages bhi khud.
 Sirf poore case par jo **gather.py GATE PASS** kare (section 6 Step 1-3 pehle). Facts / headline / tareekh sirf scraped.
 ```bash
 python3 studio/tools/dipro.py <project> --draft          # edit.json se "story" ka draft
