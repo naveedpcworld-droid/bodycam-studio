@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Case dhoondo — bodycam library (official agency / raw / court sources, sub-niche wise) + naye uploads.
 
-  python3 tools/find_case.py suggest --sub dui --n 8          # best unused cases is sub-niche ke (zyada views pehle)
+  python3 tools/find_case.py suggest --sub dui --n 8          # best unused CASES (ek case = usi case ki sab videos jod kar), zyada views pehle
   python3 tools/find_case.py search --text "karen|walmart" --n 10
   python3 tools/find_case.py search --channel "Sheriff" --min 5 --max 60
   python3 tools/find_case.py ideas --sub murder               # competitors ke viral cases (sirf CASE pehchano, footage nahi)
@@ -96,4 +96,80 @@ if a.channel:
 if a.cmd == 'suggest' and not a.media:   # TV / news channels (A&E, Real World Police...) = copyright: suggest mein nahi
     rs = [r for r in rs if r.get('source_type') != 'media']
 rs.sort(key=lambda r: -num(r.get('views')))
-show(rs, a.n)
+if a.cmd != 'suggest' or not a.sub:
+    show(rs, a.n); sys.exit()
+
+# ---- suggest --sub: CASE = usi channel ki woh videos jinke title mein wohi naam / case number (bodycam + interview + court ...)
+# lambai = sab videos ka jod. Is tarah thin sub-niches (jail, murder) mein bhi range wale cases milte hain.
+STOP = set("""police department sheriff sheriffs office county city state officer officers deputy deputies bodycam body camera cam worn
+dashcam dash video videos footage released release full raw new critical incident shooting interview interrogation murder homicide
+suspect arrest arrested court sentencing sentenced verdict trial jail booking inmate part the and for with from after during into
+case update news public safety highway patrol district attorney man woman driver call 911 pursuit chase traffic stop investigation
+investigators detective detectives his her their this that what when who how video: watch episode ride hive season""".split())
+
+
+def toks(t):
+    out = set()
+    for w in re.findall(r"[A-Za-z][A-Za-z'\-]{2,}|\d{4,}", t or ''):
+        lw = w.lower().strip("'-")
+        if lw in STOP or re.fullmatch(r'(19|20)\d\d', lw):
+            continue
+        if w[0].isupper() or w.isdigit():
+            out.add(lw)
+    return out
+
+
+pool = [r for r in R if r['video_id'] not in U and r.get('source_type') != 'media' and num(r.get('duration')) >= 60]
+bych = {}
+for r in pool:
+    bych.setdefault(r['channel'], []).append(r)
+TK = {r['video_id']: toks(r['title']) for r in pool}
+for ch, vs in bych.items():          # channel mein aam lafz (shehar, series ka naam) case nahi pehchante — sirf kam aane wale (naam)
+    df = {}
+    for x in vs:
+        for t in TK[x['video_id']]:
+            df[t] = df.get(t, 0) + 1
+    lim = max(10, int(0.06 * len(vs)))
+    chn = toks(ch) if len(vs) <= 60 else set()      # chhota channel jo ek hi case ka ho (jaise "Holtzclaw Trial")
+    for x in vs:
+        TK[x['video_id']] = {t for t in TK[x['video_id']] if df[t] <= lim or t in chn}
+
+
+def members(r):
+    me = TK.get(r['video_id']) or set()
+    if len(me) < 2:
+        return [r]
+    return ([r] + [x for x in bych.get(r['channel'], []) if x is not r and len(me & TK[x['video_id']]) >= 2])[:12]
+
+
+anchors = [r for r in pool if r.get('sub') == a.sub]
+anchors.sort(key=lambda r: -num(r.get('views')))
+cases, seen = [], set()
+for r in anchors:
+    if r['video_id'] in seen:
+        continue
+    m = members(r)
+    for x in m:
+        seen.add(x['video_id'])
+    tot = sum(num(x.get('duration')) for x in m)
+    cases.append((r, m, tot))
+inr = [c for c in cases if a.min * 60 <= c[2] <= max(a.max, a.min) * 60 * 3]
+short = [c for c in cases if c[2] < a.min * 60]
+
+
+def show_case(i, c, note=''):
+    r, m, tot = c
+    print(f"{i}. {r['title'][:88]}\n   {r['channel']} [{r.get('source_type')}] · {tot // 60} min kul · {num(r.get('views')):,} views{note}")
+    for x in m:
+        print(f"     - {x.get('sub', ''):<13} {num(x.get('duration')) // 60:>3} min  {x['title'][:70]}  {x['url']}")
+
+
+i = 0
+for c in inr[:a.n]:
+    i += 1; show_case(i, c)
+if i < a.n and short:      # range wale kam hain -> chhote cases bhi (HARD: student ko kabhi khaali haath nahi)
+    print(f"\n-- {a.sub}: range ({a.min:g}+ min) wale sirf {len(inr)}. Ye chhote cases bhi chalte hain: chhoti video banao, ya isi case "
+          f"ki aur videos (911 / dashcam / court) YouTube par dhoond kar jodo --")
+    for c in short[:a.n - i]:
+        i += 1; show_case(i, c, '  (chhota)')
+print(f"({i} cases · {a.sub}: {len(inr)} range mein, {len(short)} chhote · media chhupa — --media = sirf ideas)")

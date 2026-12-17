@@ -66,7 +66,9 @@ jo chal jayenge. Student kahe "chhota hi theek hai" to source jitni video bana d
 Range wale istemal ke qabil cases: interrogation 20+ min ~265 · court 15+ ~50 · jail 10+ ~11 · murder 25+ ~10 (murder / jail kam hain →
 ek case ke kai sources jod kar lambai banao, ya chhoti video).
 `library/` khali ho to pehle `python3 tools/license.py library`. Khud YouTube search sirf tab jab library mein us sub-niche ka case na ho.
-`suggest --sub X` default mein sirf woh cases deta hai jo us sub-niche ki length range mein hain.
+`suggest --sub X` ab **CASES** deta hai, videos nahi: ek case = usi channel ki woh sab videos jin mein wohi naam / case number ho
+(911 + bodycam + interview + court). "kul min" = sab jod kar — range isi se poori hoti hai (har video `fetch.py` mein alag `--kind` se).
+Range wale cases kam hon to neeche **(chhota)** cases bhi aate hain — student ko hamesha 5 options milte hain, kabhi khaali haath nahi.
 ```bash
 python3 tools/update.py                              # sources ke naye uploads -> library/new.csv
 python3 tools/find_case.py suggest --sub murder --n 8
