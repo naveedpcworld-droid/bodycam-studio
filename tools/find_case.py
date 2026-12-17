@@ -90,7 +90,7 @@ if a.sub:
 if a.text:
     rs = [r for r in rs if re.search(a.text, r['title'], re.I)]
 if a.official:
-    rs = [r for r in rs if r.get('source_type') == 'OFFICIAL']
+    rs = [r for r in rs if r.get('source_type') in ('OFFICIAL', 'agency')]
 if a.channel:
     rs = [r for r in rs if a.channel.lower() in r['channel'].lower()]
 if a.cmd == 'suggest' and not a.media:   # TV / news channels (A&E, Real World Police...) = copyright: suggest mein nahi
