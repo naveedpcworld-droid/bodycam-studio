@@ -54,7 +54,19 @@ Library ki files kabhi kisi ko share / upload / GitHub par mat daalo (license ba
 3. **Template** — `python3 studio/tools/templates.py` se list; sub-niche ka default + 1-2 aur
 4. **Length** — default sub-niche ki range (source jitni ho)
 
+**Range = target, rukawat nahi (HARD):** table ki length competitors ka aam size hai. Case us se chhota ho to: (a) usi case ke
+aur sources jodo (bodycam + dashcam + interrogation + court), ya (b) library se range wala doosra case lo (`suggest --sub X`).
+Loop / repeat / padding kabhi nahi. Aur **student ko kabhi sirf "nahi ban sakta" mat kaho** — har dafa library se 5 tayyar cases do
+jo chal jayenge. Student kahe "chhota hi theek hai" to source jitni video bana do.
+
 ## 3. Case dhoondna (link na ho to)
+**Pehle LIBRARY, phir YouTube (HARD):** `library/videos.csv` ki `source_type`: **agency** (police / sheriff / DA ki apni) ✅ ·
+**raw** (bina-edit copies, watermark check karke) ✅ · **media** (TV / news — A&E, Real World Police…) ❌ sirf case IDEA, footage nahi.
+`suggest` media khud hata deta hai (`--media` = sirf ideas ke liye) — inhe dobara "official hai ya nahi" check karne ki zaroorat nahi.
+Range wale istemal ke qabil cases: interrogation 20+ min ~265 · court 15+ ~50 · jail 10+ ~11 · murder 25+ ~10 (murder / jail kam hain →
+ek case ke kai sources jod kar lambai banao, ya chhoti video).
+`library/` khali ho to pehle `python3 tools/license.py library`. Khud YouTube search sirf tab jab library mein us sub-niche ka case na ho.
+`suggest --sub X` default mein sirf woh cases deta hai jo us sub-niche ki length range mein hain.
 ```bash
 python3 tools/update.py                              # sources ke naye uploads -> library/new.csv
 python3 tools/find_case.py suggest --sub murder --n 8
@@ -126,6 +138,15 @@ python3 studio/tools/thumbnail.py <project> --at bodycam:85 --style yellow --tex
 ```
 Frame chuno → `prompt.txt` + woh frame → ChatGPT (image mode, 16:9). Ban-ne ke baad khud dekho: quote / spelling sahi? asli log? Ghalat ho to correction do.
 Koi naam / shehar nahi. Slurs (nasli / mazhabi) kabhi nahi. Bachon ke chehre kabhi nahi.
+
+## 5b. Aam ghalat-fehmiyan (HARD — inki wajah se case reject mat karo)
+- **Murder = poori 911 → court chain sirf DI / DI PRO templates ke liye** (gather.py GATE). B04 case doc 2+ sources se ban jata hai
+  (jaise bodycam + interrogation). GATE fail = DI nahi, B04 / B05 chalao.
+- **Silent footage (jail booking, CCTV) theek hai.** "Asli awaaz kabhi mute nahi" ka matlab: jo awaaz hai use band mat karo.
+  Jahan source mein awaaz hi nahi, wahan narrator VO + captions lagao (competitors yehi karte hain). Sirf music mana hai.
+- **Reupload:** competitor ki edited video (captions / commentary / logo) kabhi nahi. Lekin kisi channel par agency ki **raw,
+  bina-edit** copy (koi logo / naam burned nahi — watermark check pass) chal jati hai jab original YouTube par na mile.
+- Interrogation sub-niche = bodycam + interview room ek case mein; library mein 20+ min wale sainkadon hain — pehle wahan dekho.
 
 ## 6. Dr Insanity level — DI01-DI05 (sirf poore case par, GATE ke saath)
 Dr Insanity (116 videos, ~15M median views) ka DNA: **cold open** (sab se zabardast 4-8 lines) → channel naam sting → **satellite
