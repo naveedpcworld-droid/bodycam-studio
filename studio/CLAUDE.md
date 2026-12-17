@@ -69,6 +69,10 @@ ek case ke kai sources jod kar lambai banao, ya chhoti video).
 `suggest --sub X` ab **CASES** deta hai, videos nahi: ek case = usi channel ki woh sab videos jin mein wohi naam / case number ho
 (911 + bodycam + interview + court). "kul min" = sab jod kar — range isi se poori hoti hai (har video `fetch.py` mein alag `--kind` se).
 Range wale cases kam hon to neeche **(chhota)** cases bhi aate hain — student ko hamesha 5 options milte hain, kabhi khaali haath nahi.
+- **Lambi video (range se zyada, jaise 65 min interrogation) bilkul theek** — `keep` / `--section` se best hissa lo.
+- **"kul min"** = case ki sab videos; khud dekho kaunsi sach mein usi case ki hain, wohi jodo (label ghalat ho sakta hai, jaise 911 call "jail" mein).
+- **raw** source plan mein chal jata hai — watermark check download ke BAAD (`build.py --still`); fail ho to agla option. Is wajah se pehle se mana mat karo.
+- Library titles mein naam hote hain — "koi naam / shehar nahi" sirf TUMHARI video ke title par lagta hai.
 ```bash
 python3 tools/update.py                              # sources ke naye uploads -> library/new.csv
 python3 tools/find_case.py suggest --sub murder --n 8
