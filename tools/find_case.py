@@ -142,7 +142,8 @@ def members(r):
     return ([r] + [x for x in bych.get(r['channel'], []) if x is not r and len(me & TK[x['video_id']]) >= 2])[:12]
 
 
-anchors = [r for r in pool if r.get('sub') == a.sub]
+anchors = [r for r in pool if r.get('sub') == a.sub and (a.sub == 'spanish' or not re.search(
+    r'interrogatorio|polic[ií]a|c[aá]mara|arresto|persecuci|detenido|verh[oö]r|vernehmung', r['title'], re.I))]   # English channels
 anchors.sort(key=lambda r: -num(r.get('views')))
 cases, seen = [], set()
 for r in anchors:
